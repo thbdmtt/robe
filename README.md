@@ -1,0 +1,74 @@
+# Robe
+
+**Robe — Atlas chromatique du vin** est une PWA plein écran consacrée à
+l’observation et à la compréhension des couleurs du vin.
+
+Robe est l’application de référence du duo :
+
+- **Robe** montre, organise et documente les étalons chromatiques ;
+- **L’Œil** entraîne à les reconnaître et à les différencier.
+
+Les deux applications sont indépendantes et installables séparément. Elles
+partagent cependant le même jeu de données chromatiques : Robe en est la source
+canonique et L’Œil en consomme une version publiée et immuable.
+
+## État du projet
+
+La version `0.1` est une PWA fonctionnelle et installable. Elle propose :
+
+- les vins blancs ;
+- les vins rosés ;
+- les vins rouges ;
+- les vins de macération ;
+- trois niveaux d’intensité ;
+- une vue uniforme « Étalon » ;
+- une vue « Dans le verre » montrant cœur, zone médiane et frange ;
+- l’installation et la consultation complète hors connexion.
+
+Les vins effervescents sont rattachés à leur famille chromatique. La présence
+de bulles ne constitue pas, à elle seule, une catégorie de couleur.
+
+Les étalons actuels sont explicitement indiqués comme **repères écran
+didactiques**. Leur position dans les continuums est cohérente, mais ils ne sont
+pas présentés comme des mesures instrumentales. L’intégration du jeu de données
+OIV documenté reste l’étape scientifique suivante.
+
+## Développement
+
+```bash
+npm install
+npm run dev
+```
+
+Contrôler puis construire la version de production :
+
+```bash
+npm run lint
+npm run build
+node --test tests/rendered-html.test.mjs
+```
+
+## Principes
+
+1. La couleur est le contenu principal, jamais un simple décor.
+2. Un terme comme « rubis » désigne une zone colorimétrique, pas un code hex.
+3. Teinte, intensité et évolution sont présentées séparément.
+4. La précision interne est mesurable ; les limites propres aux écrans sont
+   toujours explicites.
+5. L’atlas reste calme, contemplatif et sans mécanisme de jeu.
+6. L’application fonctionne sans compte, sans serveur et sans réseau après sa
+   première installation.
+
+## Documentation
+
+- [PRODUCT.md](./PRODUCT.md) — vision, usages et périmètre fonctionnel ;
+- [DESIGN.md](./DESIGN.md) — système visuel et comportement plein écran ;
+- [ARCHITECTURE.md](./ARCHITECTURE.md) — architecture technique projetée ;
+- [COLORIMETRY.md](./COLORIMETRY.md) — contrat de précision chromatique ;
+- [DATA_MODEL.md](./DATA_MODEL.md) — structure et versionnement des données ;
+- [DECISIONS.md](./DECISIONS.md) — décisions structurantes du projet.
+
+## Projet associé
+
+La PWA d’entraînement se trouve dans
+[`../oeil`](../oeil/README.md).
