@@ -35,19 +35,44 @@ assert(
   `Le dataset canonique est invalide :\n${ajv.errorsText(validate.errors)}`,
 );
 
-const { stdout: sourceRevisionOutput } = await execFileAsync(
-  "git",
-  [
-    "log",
-    "-1",
-    "--format=%H",
-    "--",
-    "src/data/wine-colors.json",
-    "src/data/wine-colors.schema.json",
-  ],
-  { cwd: root },
-);
-const sourceRevision = sourceRevisionOutput.trim();
+const versionDirectory = path.join(outputRoot, dataset.datasetVersion);
+let sourceRevision;
+if (checkOnly) {
+  const publishedManifest = JSON.parse(
+    await readFile(path.join(versionDirectory, "manifest.json"), "utf8"),
+  );
+  sourceRevision = publishedManifest.sourceRevision;
+} else {
+  await execFileAsync(
+    "git",
+    [
+      "diff",
+      "--quiet",
+      "HEAD",
+      "--",
+      "src/data/wine-colors.json",
+      "src/data/wine-colors.schema.json",
+    ],
+    { cwd: root },
+  ).catch(() => {
+    throw new Error(
+      "La source chromatique doit être commitée avant de générer un artefact publiable.",
+    );
+  });
+  const { stdout: sourceRevisionOutput } = await execFileAsync(
+    "git",
+    [
+      "log",
+      "-1",
+      "--format=%H",
+      "--",
+      "src/data/wine-colors.json",
+      "src/data/wine-colors.schema.json",
+    ],
+    { cwd: root },
+  );
+  sourceRevision = sourceRevisionOutput.trim();
+}
 assert.match(
   sourceRevision,
   /^[a-f0-9]{40}$/,
@@ -81,7 +106,6 @@ const manifest = {
 };
 const manifestText = stableJson(manifest);
 const schemaOutputText = stableJson(schema);
-const versionDirectory = path.join(outputRoot, dataset.datasetVersion);
 const expectedFiles = new Map([
   [path.join(versionDirectory, "robe-training-artifact.json"), artifactText],
   [path.join(versionDirectory, "manifest.json"), manifestText],
