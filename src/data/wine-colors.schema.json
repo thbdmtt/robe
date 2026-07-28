@@ -188,6 +188,7 @@
         "evolution",
         "status",
         "displayModel",
+        "glassModel",
         "measurement",
         "provenance"
       ],
@@ -202,6 +203,12 @@
           "enum": ["didactic", "provisional", "expert-validated", "measured"]
         },
         "displayModel": { "$ref": "#/$defs/displayModel" },
+        "glassModel": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/glassModel" }
+          ]
+        },
         "measurement": {
           "oneOf": [
             { "type": "null" },
@@ -242,6 +249,20 @@
         "l": { "type": "number", "minimum": 0, "maximum": 1 },
         "c": { "type": "number", "minimum": 0, "maximum": 0.4 },
         "h": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 }
+      }
+    },
+    "glassModel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "core", "middle", "rim", "provenance"],
+      "properties": {
+        "status": {
+          "enum": ["didactic", "provisional", "expert-validated", "measured"]
+        },
+        "core": { "$ref": "#/$defs/displayModel" },
+        "middle": { "$ref": "#/$defs/displayModel" },
+        "rim": { "$ref": "#/$defs/displayModel" },
+        "provenance": { "$ref": "#/$defs/provenance" }
       }
     },
     "provenance": {

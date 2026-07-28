@@ -140,16 +140,24 @@ laboratoire.
 
 ## Modèle « Dans le verre »
 
-Une robe réelle n’est pas uniforme. Le modèle emploie au minimum trois zones :
+Une robe réelle n’est pas uniforme. Un futur modèle emploiera au minimum trois
+zones :
 
 - **cœur** ;
 - **zone médiane** ;
 - **frange**.
 
-Chaque zone possède ses propres coordonnées. L’interpolation s’effectue dans un
-espace perceptuel, jamais directement entre codes hex. Reflets, ombres du verre
-et arrière-plan sont constants et suffisamment faibles pour ne pas devenir des
-indices parasites.
+Chaque zone devra posséder ses propres coordonnées, son statut et sa provenance.
+L’interpolation s’effectuera dans un espace perceptuel, jamais directement
+entre codes hex.
+
+Dans le jeu `0.1.2`, `glassModel` vaut explicitement `null` pour chaque étalon.
+La vue n’est donc pas affichée. Il est interdit de fabriquer le cœur ou la
+frange par un décalage générique appliqué à l’étalon uniforme.
+
+La chambre d’observation actuelle utilise un fond achromatique uni `#d8d8d8`,
+sans dégradé, motif, ombre ou anneau adjacent. Sa valeur ne varie pas avec
+l’étalon.
 
 ## Limites assumées
 

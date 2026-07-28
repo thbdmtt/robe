@@ -35,22 +35,8 @@ jobs:
       - name: Installer les dépendances
         run: npm ci
 
-      - name: Vérifier les données
-        run: npm run test:data
-
-      - name: Vérifier le moteur colorimétrique
-        run: npm run test:chromatic
-
-      - name: Vérifier le code
-        run: npm run lint
-
-      - name: Construire la PWA
-        run: npm run build:pages
-        env:
-          GITHUB_PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-
-      - name: Vérifier la construction
-        run: npm run test:pages
+      - name: Vérifier et construire la PWA publiée
+        run: npm test
         env:
           GITHUB_PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
 

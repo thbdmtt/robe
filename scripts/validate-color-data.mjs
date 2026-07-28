@@ -77,6 +77,11 @@ for (const family of dataset.families) {
 
     assert.equal(tone.status, "didactic");
     assert.equal(tone.measurement, null);
+    assert.equal(
+      tone.glassModel,
+      null,
+      `${tone.id}: aucun modèle de verre ne peut être publié sans valeurs propres et provenance`,
+    );
     assert.equal(tone.displayModel.space, "oklch");
     assert(
       Number.isFinite(tone.displayModel.l) &&
@@ -96,6 +101,20 @@ for (const family of dataset.families) {
         tone.displayModel.h < 360,
       `${tone.id}: angle de teinte OKLCH invalide`,
     );
+    for (const intensity of dataset.intensityOptions) {
+      const derivedLightness =
+        tone.displayModel.l + intensity.lightnessDelta;
+      const derivedChroma =
+        tone.displayModel.c * intensity.chromaScale;
+      assert(
+        derivedLightness >= 0 && derivedLightness <= 1,
+        `${tone.id}/${intensity.id}: luminosité dérivée hors domaine`,
+      );
+      assert(
+        derivedChroma >= 0 && derivedChroma <= 0.4,
+        `${tone.id}/${intensity.id}: chroma dérivée hors domaine`,
+      );
+    }
     assert.equal(tone.provenance.datasetVersion, dataset.datasetVersion);
     for (const sourceRef of tone.provenance.sourceRefs) {
       assert(

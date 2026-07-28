@@ -1,7 +1,6 @@
-"use client";
-
 import {
   type CSSProperties,
+  type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
   useCallback,
   useEffect,
@@ -16,10 +15,9 @@ import {
   librarySummary,
   methodologySources,
   targetProtocol,
-} from "@/src/data/wine-colors";
+} from "../src/data/wine-colors";
 
 type FamilyId = "white" | "rose" | "red" | "maceration";
-type ViewMode = "standard" | "glass";
 type PanelId = "detail" | "method" | "install" | null;
 
 type Tone = {
@@ -29,9 +27,15 @@ type Tone = {
   observation: string;
   memory: string;
   evolution: string;
+  status: "didactic";
   l: number;
   c: number;
   h: number;
+  provenance: {
+    method: string;
+    datasetVersion: string;
+    sourceRefs: string[];
+  };
 };
 
 type Family = {
@@ -62,25 +66,19 @@ function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
 
-function toColor(
+function resolveDisplayModel(
   tone: Tone,
   intensity: (typeof intensityOptions)[number],
-  lightnessShift = 0,
-  chromaMultiplier = 1,
-  hueShift = 0,
 ) {
-  const lightness = clamp(
-    tone.l + intensity.lightnessDelta + lightnessShift,
-    0.25,
-    0.96,
-  );
-  const chroma = clamp(
-    tone.c * intensity.chromaScale * chromaMultiplier,
-    0.025,
-    0.23,
-  );
-  const hue = (tone.h + hueShift + 360) % 360;
-  return `oklch(${lightness.toFixed(3)} ${chroma.toFixed(3)} ${hue.toFixed(1)})`;
+  return {
+    l: tone.l + intensity.lightnessDelta,
+    c: tone.c * intensity.chromaScale,
+    h: tone.h,
+  };
+}
+
+function toCssColor(model: { l: number; c: number; h: number }) {
+  return `oklch(${model.l.toFixed(3)} ${model.c.toFixed(3)} ${model.h.toFixed(1)})`;
 }
 
 function formatPosition(index: number, total: number) {
@@ -92,7 +90,6 @@ export function RobeApp() {
   const [toneMap, setToneMap] =
     useState<Record<FamilyId, number>>(initialToneMap);
   const [intensityIndex, setIntensityIndex] = useState(1);
-  const [viewMode, setViewMode] = useState<ViewMode>("standard");
   const [panel, setPanel] = useState<PanelId>(null);
   const [isolated, setIsolated] = useState(false);
   const [isolatedLabel, setIsolatedLabel] = useState(true);
@@ -102,29 +99,21 @@ export function RobeApp() {
   const [standalone, setStandalone] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const pointerStart = useRef<{ x: number; y: number } | null>(null);
+  const sampleButtonRef = useRef<HTMLButtonElement>(null);
 
   const family = families[familyIndex];
   const toneIndex = toneMap[family.id];
   const tone = family.tones[toneIndex];
   const intensity = intensityOptions[intensityIndex];
 
-  const sampleColor = useMemo(
-    () => toColor(tone, intensity),
+  const sampleModel = useMemo(
+    () => resolveDisplayModel(tone, intensity),
     [intensity, tone],
   );
-  const coreColor = useMemo(
-    () => toColor(tone, intensity, -0.07, 1.08),
-    [intensity, tone],
-  );
-  const rimColor = useMemo(() => {
-    const familyHueShift = family.id === "red" ? 8 : 4;
-    return toColor(tone, intensity, 0.13, 0.58, familyHueShift);
-  }, [family.id, intensity, tone]);
+  const sampleColor = toCssColor(sampleModel);
 
   const sampleStyle = {
     "--sample-color": sampleColor,
-    "--core-color": coreColor,
-    "--rim-color": rimColor,
   } as CSSProperties;
 
   const setToneIndex = useCallback(
@@ -204,9 +193,6 @@ export function RobeApp() {
             clamp(saved.intensityIndex, 0, intensityOptions.length - 1),
           );
         }
-        if (saved.viewMode === "standard" || saved.viewMode === "glass") {
-          setViewMode(saved.viewMode);
-        }
       } catch {
         // A damaged local preference must never block the atlas.
       }
@@ -238,10 +224,19 @@ export function RobeApp() {
         familyIndex,
         toneMap,
         intensityIndex,
-        viewMode,
       }),
     );
-  }, [familyIndex, hydrated, intensityIndex, toneMap, viewMode]);
+  }, [familyIndex, hydrated, intensityIndex, toneMap]);
+
+  const openIsolation = useCallback(() => {
+    setIsolatedLabel(true);
+    setIsolated(true);
+  }, []);
+
+  const closeIsolation = useCallback(() => {
+    setIsolated(false);
+    requestAnimationFrame(() => sampleButtonRef.current?.focus());
+  }, []);
 
   useEffect(() => {
     const modalOpen = Boolean(panel || isolated);
@@ -249,7 +244,7 @@ export function RobeApp() {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        if (isolated) setIsolated(false);
+        if (isolated) closeIsolation();
         else if (panel) setPanel(null);
         return;
       }
@@ -295,13 +290,8 @@ export function RobeApp() {
       } else if (event.key === "ArrowDown") {
         event.preventDefault();
         moveIntensity(1);
-      } else if (event.key.toLowerCase() === "g") {
-        setViewMode((current) =>
-          current === "standard" ? "glass" : "standard",
-        );
       } else if (event.key.toLowerCase() === "f") {
-        setIsolatedLabel(true);
-        setIsolated(true);
+        openIsolation();
       } else if (event.key.toLowerCase() === "i") {
         setPanel("detail");
       }
@@ -312,7 +302,7 @@ export function RobeApp() {
       document.body.classList.remove("modal-open");
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isolated, moveIntensity, moveTone, panel]);
+  }, [closeIsolation, isolated, moveIntensity, moveTone, openIsolation, panel]);
 
   const onPointerDown = (event: ReactPointerEvent<HTMLButtonElement>) => {
     pointerStart.current = { x: event.clientX, y: event.clientY };
@@ -329,8 +319,7 @@ export function RobeApp() {
     const primary = Math.max(Math.abs(deltaX), Math.abs(deltaY));
 
     if (primary < 44) {
-      setIsolatedLabel(true);
-      setIsolated(true);
+      openIsolation();
       return;
     }
 
@@ -339,6 +328,10 @@ export function RobeApp() {
     } else {
       moveIntensity(deltaY < 0 ? -1 : 1);
     }
+  };
+
+  const onSampleClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
+    if (event.detail === 0) openIsolation();
   };
 
   const selectFamily = (index: number) => {
@@ -357,16 +350,16 @@ export function RobeApp() {
     setInstallPrompt(null);
   };
 
-  const openIsolation = () => {
-    setIsolatedLabel(true);
-    setIsolated(true);
-  };
-
   const previousTone =
     family.tones[Math.max(0, toneIndex - 1)]?.label ?? tone.label;
   const nextTone =
     family.tones[Math.min(family.tones.length - 1, toneIndex + 1)]?.label ??
     tone.label;
+  const provenanceSources = tone.provenance.sourceRefs.map(
+    (sourceRef) =>
+      methodologySources.find((source) => source.id === sourceRef)?.title ??
+      sourceRef,
+  );
 
   return (
     <main className={`robe-app family-${family.id}`} style={sampleStyle}>
@@ -462,45 +455,27 @@ export function RobeApp() {
         <div className="sample-column">
           <div className="sample-index" aria-hidden="true">
             <span>{formatPosition(toneIndex, family.tones.length)}</span>
-            <span>{viewMode === "standard" ? "Étalon" : "Dans le verre"}</span>
+            <span>Étalon uniforme</span>
           </div>
 
           <button
+            ref={sampleButtonRef}
             type="button"
-            className={`sample-lens ${viewMode}`}
+            className="sample-lens"
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
+            onClick={onSampleClick}
             onPointerCancel={() => {
               pointerStart.current = null;
             }}
-            aria-label={`${tone.label}, intensité ${intensity.label}. Toucher pour isoler. Glisser horizontalement pour changer de teinte et verticalement pour changer d’intensité.`}
+            aria-label={`${tone.label}, intensité ${intensity.label}. Activer pour isoler. Glisser horizontalement pour changer de teinte et verticalement pour changer d’intensité.`}
             aria-keyshortcuts="f ArrowLeft ArrowRight ArrowUp ArrowDown"
-          >
-            <span className="lens-highlight" aria-hidden="true" />
-            <span className="lens-rim" aria-hidden="true" />
-          </button>
+          />
 
           <p className="sample-hint">
             Glissez pour parcourir · touchez pour isoler
           </p>
 
-          <div className="view-switch" aria-label="Mode de représentation">
-            <button
-              type="button"
-              className={viewMode === "standard" ? "active" : ""}
-              onClick={() => setViewMode("standard")}
-            >
-              Étalon
-            </button>
-            <button
-              type="button"
-              className={viewMode === "glass" ? "active" : ""}
-              onClick={() => setViewMode("glass")}
-              aria-keyshortcuts="g"
-            >
-              Dans le verre
-            </button>
-          </div>
         </div>
 
         <aside className="intensity-rail" aria-label="Choisir l’intensité">
@@ -586,7 +561,7 @@ export function RobeApp() {
           <button
             type="button"
             className="isolation-close"
-            onClick={() => setIsolated(false)}
+            onClick={closeIsolation}
             autoFocus
           >
             Fermer
@@ -594,17 +569,14 @@ export function RobeApp() {
 
           <button
             type="button"
-            className={`isolated-lens ${viewMode}`}
+            className="isolated-lens"
             onClick={() => setIsolatedLabel((current) => !current)}
             aria-label={
               isolatedLabel
                 ? "Masquer le nom de la couleur"
                 : "Afficher le nom de la couleur"
             }
-          >
-            <span className="lens-highlight" aria-hidden="true" />
-            <span className="lens-rim" aria-hidden="true" />
-          </button>
+          />
 
           <div
             className={`isolation-caption ${isolatedLabel ? "visible" : ""}`}
@@ -688,17 +660,24 @@ export function RobeApp() {
                   <h3>Comment regarder</h3>
                   <p>
                     Commencez par la teinte, puis jugez séparément la profondeur.
-                    Dans le mode « Dans le verre », comparez enfin le cœur et la
-                    frange sans laisser la brillance décider à votre place.
+                    Isolez ensuite l’étalon sur le fond neutre et masquez son nom
+                    pour vérifier votre perception sans indice verbal.
                   </p>
                 </section>
 
                 <section className="status-note">
-                  <span>Statut de la référence</span>
+                  <span>Statut et provenance</span>
                   <p>
-                    Prototype écran didactique. La position est cohérente dans le
-                    continuum, mais n’est pas présentée comme une mesure
-                    spectrophotométrique OIV.
+                    Prototype écran didactique (statut{" "}
+                    <code>{tone.status}</code>). Rendu sélectionné&nbsp;:
+                    <code>
+                      OKLCH {sampleModel.l.toFixed(3)}{" "}
+                      {sampleModel.c.toFixed(3)} {sampleModel.h.toFixed(1)}°
+                    </code>
+                    . {tone.provenance.method}, jeu v
+                    {tone.provenance.datasetVersion}. Source&nbsp;:{" "}
+                    {provenanceSources.join(" · ")}. Cette position n’est pas
+                    présentée comme une mesure spectrophotométrique OIV.
                   </p>
                 </section>
               </>
@@ -765,10 +744,10 @@ export function RobeApp() {
                   <li>
                     <span>04</span>
                     <div>
-                      <strong>Lire la frange</strong>
+                      <strong>Isoler l’étalon</strong>
                       <p>
-                        Dans le verre, observez le déplacement de teinte entre le
-                        cœur et le bord.
+                        Ouvrez la chambre neutre et masquez le nom pour observer
+                        la couleur sans élément adjacent.
                       </p>
                     </div>
                   </li>

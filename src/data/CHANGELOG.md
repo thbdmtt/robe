@@ -1,5 +1,15 @@
 # Journal du jeu chromatique
 
+## 0.1.2 — 2026-07-28
+
+- ajout du champ gouverné `glassModel` au schéma `1.2.0` ;
+- valeur `null` explicite pour les vingt teintes : aucun modèle cœur–milieu–frange
+  n’est publié sans valeurs propres à l’étalon et provenance ;
+- retrait du dégradé générique auparavant calculé dans l’interface ;
+- validation des trois intensités dérivées sans écrêtage chromatique silencieux ;
+- aucune coordonnée d’affichage uniforme modifiée ;
+- les vingt teintes conservent le statut `didactic`.
+
 ## 0.1.1 — 2026-07-28
 
 - ajout du schéma JSON `1.1.0`, prêt à recevoir des mesures spectrales ;

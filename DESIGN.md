@@ -78,14 +78,15 @@ restent :
 - le nom ;
 - un repère de famille ;
 - une commande discrète pour afficher les informations ;
-- une commande pour passer à la vue Dans le verre.
+- une commande pour fermer la chambre.
 
 Le nom peut ensuite être masqué afin de permettre une observation sans indice
 verbal.
 
-## Vue Dans le verre
+## Future vue Dans le verre
 
-Le modèle doit montrer :
+Cette vue n’est pas active dans la version `0.1.2`. Elle ne pourra être ajoutée
+que lorsque le jeu de données fournira, pour chaque étalon :
 
 - le cœur ;
 - la zone médiane ;
@@ -137,4 +138,3 @@ L’icône de Robe doit être abstraite et calme : un disque ou une lentille
 chromatique sur fond vert-noir. Elle ne doit pas montrer un verre réaliste ni
 une grappe de raisin. L’icône de L’Œil reprendra la même géométrie avec un signe
 distinctif lié à l’observation.
-

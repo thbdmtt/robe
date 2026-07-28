@@ -15,7 +15,7 @@ L’architecture doit privilégier :
 
 - TypeScript ;
 - React 19 ;
-- vinext pour la version applicative et Vite pour l’export GitHub Pages ;
+- Vite pour le développement et la construction GitHub Pages ;
 - export statique autonome compatible avec un sous-chemin ;
 - manifeste PWA et service worker ;
 - stockage local limité aux préférences ;
@@ -36,7 +36,7 @@ robe/
 ├── src/data/                    source chromatique canonique et historique
 ├── public/                      manifeste, icônes et ressources statiques
 ├── scripts/                     validations des données et de l’export
-├── tests/                       tests de rendu
+├── tests/                       tests scientifiques et contrats d’interface
 └── .github/workflows/           publication Pages
 ```
 
@@ -64,7 +64,7 @@ générées et peuvent être régénérées à l’identique.
 Robe possède :
 
 - le schéma des données ;
-- les étalons et leurs plages ;
+- les étalons didactiques ;
 - les mesures ou constructions didactiques ;
 - les métadonnées de provenance ;
 - les conversions de référence ;
@@ -90,8 +90,7 @@ Le moteur est un module sans dépendance à l’interface. Il assure :
 - la conversion vers Display P3 et sRGB ;
 - la détection et la réduction contrôlée des couleurs hors gamut ;
 - le calcul CIEDE2000 ;
-- l’interpolation perceptuelle du continuum ;
-- la génération des zones cœur, médiane et frange.
+- l’interpolation perceptuelle du continuum.
 
 Toutes les fonctions doivent être pures et couvertes par des valeurs de
 référence. Une couleur d’étalon ne doit jamais dépendre du thème de l’interface.
@@ -107,17 +106,16 @@ Le navigateur reçoit des valeurs Display P3 si le support et le gamut le
 permettent, ainsi qu’un repli sRGB explicite. Le résultat du gamut mapping et
 son écart par rapport à la cible sont conservés dans les données générées.
 
-Le rendu « Dans le verre » est un modèle perceptuel contrôlé. Il ne doit pas
-imiter des reflets photographiques aléatoires qui modifieraient la lecture.
+La chambre d’observation utilise un fond achromatique uniforme, sans dégradé ni
+motif adjacent. Le rendu « Dans le verre » reste désactivé tant que chaque
+étalon ne possède pas ses propres valeurs cœur, milieu et frange documentées.
 
 ## État local
 
 Peuvent être stockés sur l’appareil :
 
 - dernière famille et dernière couleur consultées ;
-- favoris ;
-- préférence entre Étalon et Dans le verre ;
-- confirmation de lecture du protocole d’observation.
+- dernière intensité consultée.
 
 Les étalons ne sont pas modifiables par l’utilisateur.
 

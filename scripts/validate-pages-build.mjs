@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 
 const output = new URL("../out/", import.meta.url);
-const expectedBase = process.env.GITHUB_PAGES_BASE_PATH ?? "/robe/";
+const expectedBase = process.env.GITHUB_PAGES_BASE_PATH ?? "/";
 const normalizedBase = expectedBase.endsWith("/")
   ? expectedBase
   : `${expectedBase}/`;

@@ -42,10 +42,12 @@ les continuités et les chevauchements.
 - **Date** : 2026-07-28
 - **Statut** : accepté
 
-Le chrome éditorial sombre disparaît dans une chambre d’observation neutre.
+Le chrome éditorial sombre disparaît dans une chambre d’observation
+achromatique, uniforme et constante.
 
-**Conséquences** : les captures de l’atlas et les tests du mode Étalon doivent
-être évalués séparément.
+**Conséquences** : aucun dégradé, motif, ombre ou anneau adjacent n’est autorisé
+dans la chambre. Les captures de l’atlas et les tests du mode Étalon sont
+évalués séparément.
 
 ## ADR-005 — CIELAB OIV et CIEDE2000
 
@@ -79,3 +81,14 @@ Robe ne nécessite ni compte ni serveur applicatif.
 **Conséquences** : le jeu de données complet est livré avec la PWA et les
 préférences restent sur l’appareil.
 
+## ADR-008 — Une seule construction statique pour GitHub Pages
+
+- **Date** : 2026-07-28
+- **Statut** : accepté
+
+Robe utilise Vite comme unique chaîne de développement et de production. La
+version construite localement est celle que publie GitHub Pages.
+
+**Conséquences** : aucun Worker, serveur Next, stockage Cloudflare, D1, Drizzle
+ou configuration d’hébergement secondaire n’est conservé. La CI exécute la
+suite complète, construit l’artefact Pages puis valide ce même artefact.

@@ -3,6 +3,25 @@ import source from "./wine-colors.json";
 export type FamilyId = "white" | "rose" | "red" | "maceration";
 export type IntensityId = "pale" | "medium" | "deep";
 
+export type DisplayModel = {
+  space: "oklch";
+  l: number;
+  c: number;
+  h: number;
+};
+
+export type GlassModel = {
+  status: "didactic" | "provisional" | "expert-validated" | "measured";
+  core: DisplayModel;
+  middle: DisplayModel;
+  rim: DisplayModel;
+  provenance: {
+    method: string;
+    datasetVersion: string;
+    sourceRefs: string[];
+  };
+};
+
 export type Tone = {
   id: string;
   label: string;
@@ -14,6 +33,12 @@ export type Tone = {
   l: number;
   c: number;
   h: number;
+  glassModel: GlassModel | null;
+  provenance: {
+    method: string;
+    datasetVersion: string;
+    sourceRefs: string[];
+  };
 };
 
 export type Family = {
@@ -72,6 +97,8 @@ export const families = source.families.map((family) => ({
     l: tone.displayModel.l,
     c: tone.displayModel.c,
     h: tone.displayModel.h,
+    glassModel: tone.glassModel as GlassModel | null,
+    provenance: tone.provenance,
   })),
 })) satisfies Family[];
 

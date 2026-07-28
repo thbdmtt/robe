@@ -1,17 +1,10 @@
 # Modèle de données
 
-## Principes
+Ce document décrit le contrat réellement implémenté dans
+`src/data/wine-colors.schema.json`. Les formes envisagées mais non publiées
+n’appartiennent pas au contrat courant.
 
-Le jeu de données distingue :
-
-- les **termes**, qui définissent des régions pédagogiques ;
-- les **étalons**, qui sont des références précises ;
-- les **mesures**, qui décrivent des échantillons réels ;
-- les **rendus**, qui sont générés pour les écrans.
-
-Cette séparation évite de confondre « rubis » avec une couleur unique.
-
-## Artefacts actuels
+## Artefacts
 
 ```text
 src/data/
@@ -23,21 +16,23 @@ src/data/
 src/chromatic/
 ├── colorimetry.ts               normalisation, XYZ/Lab/LCh et CIEDE2000
 └── index.ts                     API publique du moteur
-
-scripts/
-└── validate-color-data.mjs      contrôle bloquant avant publication
 ```
 
-La version `0.1.1` est volontairement plus simple que le modèle scientifique
-cible ci-dessous. Chaque teinte possède néanmoins un statut `didactic`, une
-mesure explicitement nulle et une provenance. L’interface importe cette source
-au lieu de redéfinir ses couleurs.
+Le build échoue si les données ne respectent pas le schéma, si une provenance
+ne peut pas être résolue ou si une mesure spectrale ne contient pas exactement
+81 valeurs.
 
-Le schéma accepte déjà la forme complète d’une mesure future. Le validateur
-résout les références de provenance et impose 81 valeurs spectrales lorsqu’un
-objet de mesure est présent.
+## Jeu courant
 
-## Enveloppe actuelle
+La version de schéma `1.2.0` et le jeu `0.1.2` contiennent :
+
+- quatre familles ordonnées ;
+- cinq teintes didactiques par famille ;
+- trois transformations d’intensité explicites ;
+- un étalon uniforme OKLCH par teinte ;
+- une mesure instrumentale explicitement `null` ;
+- un modèle de verre explicitement `null` ;
+- une provenance et un statut pour chaque teinte.
 
 ```ts
 type WineColorDataset = {
@@ -45,238 +40,117 @@ type WineColorDataset = {
   datasetVersion: string;
   releasedAt: string;
   status: "didactic";
-  methodology: {
-    kind: "screen-reference";
-    displaySpace: "OKLCH";
-    measurementReference: null;
-    targetProtocol: {
-      reference: "OIV-MA-AS2-11";
-      spectralRangeNm: {
-        start: 380;
-        end: 780;
-        step: 5;
-        sampleCount: 81;
-      };
-      illuminant: "D65";
-      observerDeg: 10;
-      normalizedPathLengthMm: 10;
-      differenceFormula: "CIEDE2000";
-    };
-  };
+  methodology: Methodology;
   intensityOptions: IntensityOption[];
   families: Family[];
 };
-```
 
-Les coordonnées `displayModel` sont des paramètres de rendu, et non des mesures
-Lab ou spectrales. Le passage au modèle instrumenté changera explicitement le
-statut et la provenance des étalons concernés.
-
-## Enveloppe scientifique cible
-
-```ts
-type WineColorDataset = {
-  schemaVersion: string;
-  datasetVersion: string;
-  releasedAt: string;
-  methodology: Methodology;
-  terms: ColorTerm[];
-  standards: ColorStandard[];
-  measurements: WineMeasurement[];
+type Family = {
+  id: "white" | "rose" | "red" | "maceration";
+  label: string;
+  section: string;
+  descriptor: string;
+  introduction: string;
+  tones: Tone[];
 };
-```
 
-`schemaVersion` décrit la forme des données. `datasetVersion` décrit leur
-contenu. Une modification perceptible d’un étalon change obligatoirement la
-version du jeu de données.
-
-## Méthodologie cible
-
-```ts
-type Methodology = {
-  reference: "OIV-MA-AS2-11";
-  illuminant: "D65";
-  observerDeg: 10;
-  normalizedPathLengthMm: 10;
-  spectralRangeNm: [380, 780];
-  spectralStepNm: 5;
-  differenceFormula: "CIEDE2000";
-};
-```
-
-## Termes
-
-```ts
-type ColorTerm = {
+type Tone = {
   id: string;
-  family: "white" | "rose" | "red" | "maceration";
-  labelFr: string;
-  definition: string;
-  prototypeStandardId: string;
-  bounds: {
-    lightness: [number, number];
-    chroma: [number, number];
-    hueDeg: [number, number];
-  };
-  neighborTermIds: string[];
-  commonConfusionTermIds: string[];
-  vocabularySources: SourceRef[];
-};
-```
-
-Les bornes servent à organiser et à générer les exercices. Elles ne doivent pas
-être présentées comme des lois universelles.
-
-## Étalons
-
-```ts
-type ColorStandard = {
-  id: string;
-  revision: number;
-  family: "white" | "rose" | "red" | "maceration";
-  termId: string;
-  labelFr: string;
-  intensity: "pale" | "medium" | "deep";
-  evolution: "youthful" | "developing" | "evolved" | "not-applicable";
-  status: "measured" | "expert-validated" | "didactic" | "provisional";
-  uniform: ColorimetricValue;
-  glass: {
-    core: ColorimetricValue;
-    middle: ColorimetricValue;
-    rim: ColorimetricValue;
-  };
+  label: string;
+  shortLabel: string;
+  observation: string;
+  memory: string;
+  evolution: string;
+  status: "didactic" | "provisional" | "expert-validated" | "measured";
+  displayModel: DisplayModel;
+  glassModel: GlassModel | null;
+  measurement: Measurement | null;
   provenance: Provenance;
-  notes: string[];
 };
 ```
 
-## Valeur colorimétrique
+## Valeurs d’affichage
 
 ```ts
-type ColorimetricValue = {
-  lab: {
-    l: number;
-    a: number;
-    b: number;
-    illuminant: "D65";
-    observerDeg: 10;
-  };
-  derived: {
-    chroma: number;
-    hueDeg: number;
-  };
-  spectrum?: {
-    startNm: 380;
-    endNm: 780;
-    stepNm: 5;
-    transmittancePercent: number[]; // exactement 81 valeurs
-    measuredPathLengthMm: number;
-    normalizedPathLengthMm: 10;
-  };
-  display?: GeneratedDisplayValues;
+type DisplayModel = {
+  space: "oklch";
+  l: number;
+  c: number;
+  h: number;
+};
+
+type IntensityOption = {
+  id: "pale" | "medium" | "deep";
+  label: string;
+  technical: string;
+  lightnessDelta: number;
+  chromaScale: number;
 };
 ```
 
-`derived` et `display` sont générés. Ils ne doivent pas être modifiés à la main.
+`displayModel` est une construction didactique destinée à l’écran, pas une
+mesure Lab ou spectrale. Les transformations d’intensité sont des données du
+jeu, pas des constantes cachées dans l’interface. Chaque combinaison est
+validée dans son domaine numérique et rendue sans écrêtage silencieux.
 
-## Rendus générés
+## Modèle de verre
 
 ```ts
-type GeneratedDisplayValues = {
-  displayP3: [number, number, number] | null;
-  srgb: [number, number, number];
-  p3InGamut: boolean;
-  srgbInGamut: boolean;
-  gamutMapping: string | null;
-  p3DeltaE00: number | null;
-  srgbDeltaE00: number;
+type GlassModel = {
+  status: "didactic" | "provisional" | "expert-validated" | "measured";
+  core: DisplayModel;
+  middle: DisplayModel;
+  rim: DisplayModel;
+  provenance: Provenance;
 };
 ```
 
-Les codes CSS éventuels sont produits au moment du build à partir de ces
-valeurs numériques.
+Chaque zone doit posséder ses propres coordonnées et sa provenance. La valeur
+est actuellement `null` pour les vingt teintes : l’interface ne propose donc
+pas de vue « Dans le verre ». Aucun décalage générique de luminosité, chroma ou
+teinte ne peut remplacer ces données.
 
-## Mesures réelles
+## Mesures
 
-```ts
-type WineMeasurement = {
-  id: string;
-  wine: {
-    producer?: string;
-    cuvee?: string;
-    vintage?: string;
-    family: "white" | "rose" | "red" | "maceration";
-  };
-  sample: {
-    measuredAt: string;
-    temperatureC?: number;
-    clarification?: string;
-    degassing?: string;
-  };
-  instrument: {
-    model: string;
-    serial?: string;
-    calibration: string;
-  };
-  value: ColorimetricValue;
-  assignedTermIds: string[];
-  source: SourceRef;
-};
-```
+Le schéma accepte déjà une mesure instrumentale conforme à la cible
+OIV-MA-AS2-11 :
 
-Une mesure réelle ne devient pas automatiquement un étalon. Elle peut contribuer
-à valider ou déplacer une plage après revue.
+- instrument et calibration ;
+- préparation et température éventuelle de l’échantillon ;
+- transmittance de 380 à 780 nm par pas de 5 nm ;
+- trajet optique mesuré et normalisation à 10 mm ;
+- coordonnées Lab D65/10°.
+
+Une teinte au statut `measured` doit contenir cet objet. Une teinte `didactic`
+doit conserver `measurement: null`.
 
 ## Provenance
 
 ```ts
 type Provenance = {
-  author: string;
-  createdAt: string;
-  reviewedAt?: string;
-  reviewers: string[];
   method: string;
-  sourceRefs: SourceRef[];
-  confidence: "low" | "medium" | "high";
-};
-
-type SourceRef = {
-  title: string;
-  url?: string;
-  citation?: string;
-  accessedAt?: string;
+  datasetVersion: string;
+  sourceRefs: string[];
 };
 ```
 
-## Identifiants
+Chaque référence de `sourceRefs` doit résoudre une entrée de
+`methodology.sources`. La version inscrite dans la provenance doit être celle
+du jeu publié.
 
-- minuscules ASCII ;
-- mots séparés par des tirets ;
-- stables après publication ;
-- indépendants du libellé visible ;
-- uniques dans leur collection.
+## Ce qui n’est pas encore implémenté
 
-Exemple : `red-ruby-medium-01`.
+Les bornes de termes, confusions fréquentes, voisinages explicites, prototypes,
+rendus Display P3/sRGB générés et collections indépendantes de mesures restent
+des évolutions possibles. Ils ne doivent pas être consommés ni documentés
+comme disponibles avant une modification versionnée du schéma.
 
 ## Versionnement
 
-- **patch** : correction documentaire sans effet perceptible ;
-- **minor** : ajout d’étalons ou de termes compatibles ;
-- **major** : déplacement perceptible d’un étalon, changement de taxonomie ou
-  de méthode.
-
-L’Œil enregistre la version du jeu de données avec chaque historique
-d’entraînement. Un score obtenu avec deux versions majeures différentes ne doit
-pas être comparé silencieusement.
-
-## Validations obligatoires
-
-- conformité au schéma ;
-- références internes résolues ;
-- 81 valeurs pour chaque spectre complet ;
-- valeurs numériques finies et dans les domaines attendus ;
-- grandeurs dérivées reproductibles ;
-- rendu sRGB présent pour chaque étalon public ;
-- provenance et statut renseignés ;
-- identifiants inchangés lors d’une mise à jour compatible ;
-- absence de valeurs CSS écrites comme source.
+- `schemaVersion` change quand la forme acceptée change ;
+- `datasetVersion` change quand le contenu publié change ;
+- toute modification perceptible d’un étalon exige une nouvelle version et une
+  entrée dans `src/data/CHANGELOG.md` ;
+- un changement de structure sans modification chromatique doit le déclarer
+  explicitement dans le journal ;
+- les identifiants restent uniques, stables et en minuscules ASCII avec tirets.

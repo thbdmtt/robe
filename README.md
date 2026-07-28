@@ -14,7 +14,7 @@ canonique et L’Œil en consomme une version publiée et immuable.
 
 ## État du projet
 
-La version `0.1.1` est une PWA fonctionnelle et installable. Elle propose :
+La version `0.1.2` est une PWA fonctionnelle et installable. Elle propose :
 
 - les vins blancs ;
 - les vins rosés ;
@@ -22,7 +22,7 @@ La version `0.1.1` est une PWA fonctionnelle et installable. Elle propose :
 - les vins de macération ;
 - trois niveaux d’intensité ;
 - une vue uniforme « Étalon » ;
-- une vue « Dans le verre » montrant cœur, zone médiane et frange ;
+- une chambre d’observation plein écran au fond neutre uniforme ;
 - l’installation et la consultation complète hors connexion.
 
 Les vins effervescents sont rattachés à leur famille chromatique. La présence
@@ -43,16 +43,13 @@ npm run dev
 Contrôler puis construire la version de production :
 
 ```bash
-npm run test:data
-npm run lint
-npm run build
-node --test tests/rendered-html.test.mjs
+npm test
 ```
 
 Construire exactement la version publiée sous GitHub Pages :
 
 ```bash
-GITHUB_PAGES_BASE_PATH=/robe/ npm run build:pages
+GITHUB_PAGES_BASE_PATH=/robe/ npm run build
 GITHUB_PAGES_BASE_PATH=/robe/ npm run test:pages
 ```
 
@@ -67,15 +64,16 @@ La source utilisée par l’interface se trouve dans
 séparément les versions du schéma et du jeu de données, le statut, la méthode
 d’obtention et la provenance de chaque teinte.
 
-La version `0.1.1` contient vingt constructions didactiques en OKLCH. Le script
+La version `0.1.2` contient vingt constructions didactiques en OKLCH. Le script
 [`scripts/validate-color-data.mjs`](./scripts/validate-color-data.mjs) empêche
 notamment de publier une teinte sans statut ou en la présentant par erreur
 comme une mesure.
 
-Le schéma `1.1.0` formalise aussi les futures mesures OIV : 81 valeurs de
+Le schéma `1.2.0` formalise aussi les futures mesures OIV : 81 valeurs de
 transmittance, trajet optique, instrument, préparation de l’échantillon et Lab
-D65/10°. Le moteur indépendant de l’interface normalise les spectres, convertit
-XYZ/Lab et calcule CIEDE2000.
+D65/10°. Il impose également `glassModel: null` tant qu’aucune valeur propre à
+chaque zone du verre n’est publiée. Le moteur indépendant de l’interface
+normalise les spectres, convertit XYZ/Lab et calcule CIEDE2000.
 
 ## Principes
 

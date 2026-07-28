@@ -26,7 +26,7 @@ L’utilisateur doit pouvoir :
 - comprendre la différence entre teinte, intensité et évolution ;
 - voir où se situe un terme dans un continuum ;
 - comparer un terme à ses voisins immédiats ;
-- observer une couleur uniforme puis sa traduction dans un verre ;
+- observer une couleur uniforme dans une chambre neutre ;
 - retrouver les coordonnées et la provenance d’un étalon ;
 - utiliser l’atlas sans connexion.
 
@@ -51,8 +51,8 @@ Dans chaque section :
 
 - l’axe horizontal représente la progression de la teinte ;
 - l’axe vertical représente l’intensité, de pâle à profonde ;
-- l’évolution est une information distincte, associée aux transitions de teinte
-  et aux différences entre cœur et frange.
+- l’évolution est une information distincte, associée aux transitions de
+  teinte.
 
 Les termes professionnels servent de repères sur un continuum. Les frontières
 entre deux termes restent visibles et peuvent se chevaucher.
@@ -66,7 +66,7 @@ entre deux termes restent visibles et peuvent se chevaucher.
 5. Un toucher ouvre l’étalon en plein écran et masque presque toute l’interface.
 6. Un second geste affiche la fiche : nom, voisins, coordonnées, provenance et
    limites d’interprétation.
-7. Le bouton « Dans le verre » remplace l’aplat par le modèle cœur–frange.
+7. La fiche rappelle le statut didactique et les limites de l’étalon.
 
 ## Informations d’une fiche
 
@@ -75,9 +75,8 @@ La lecture est progressive :
 1. nom principal ;
 2. famille, teinte, intensité et évolution ;
 3. voisins et confusions fréquentes ;
-4. modèle du cœur, de la zone médiane et de la frange ;
-5. données CIELAB et différence avec les étalons voisins ;
-6. statut et provenance de la référence.
+4. statut et provenance de la référence ;
+5. protocole scientifique cible.
 
 Les valeurs techniques ne sont jamais nécessaires pour utiliser l’atlas, mais
 elles restent accessibles.
@@ -85,11 +84,10 @@ elles restent accessibles.
 ## Périmètre de la première version
 
 - quatre familles ;
-- environ 30 à 40 étalons soigneusement validés ;
+- vingt étalons didactiques versionnés ;
 - navigation tactile, clavier et souris ;
-- vues Étalon et Dans le verre ;
-- comparaison ponctuelle de deux références, sans notation ;
-- favoris et dernière position stockés localement ;
+- vue Étalon et chambre neutre ;
+- dernière position stockée localement ;
 - mode hors connexion complet ;
 - interface française.
 
@@ -101,6 +99,9 @@ elles restent accessibles.
 - déduction automatique du cépage, du millésime ou de la région ;
 - compte utilisateur ou synchronisation distante ;
 - réseau social et contenu communautaire.
+
+La vue cœur–milieu–frange reste également hors périmètre tant que ses valeurs
+propres à chaque étalon ne sont pas publiées avec statut et provenance.
 
 Ces exclusions protègent la vocation de Robe : être une référence visuelle
 stable. Les exercices appartiennent à L’Œil.
@@ -115,4 +116,3 @@ La première version est réussie si :
 - les catégories voisines sont perceptibles sans rupture artificielle ;
 - l’application reste utilisable hors connexion et installable sur mobile ;
 - aucun élément d’interface ne concurrence visuellement l’étalon observé.
-

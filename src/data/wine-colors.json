@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.1.0",
-  "datasetVersion": "0.1.1",
+  "schemaVersion": "1.2.0",
+  "datasetVersion": "0.1.2",
   "releasedAt": "2026-07-28",
   "status": "didactic",
   "methodology": {
@@ -100,10 +100,11 @@
           "evolution": "Jeune",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.87, "c": 0.075, "h": 112 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         },
@@ -116,10 +117,11 @@
           "evolution": "Jeune",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.84, "c": 0.09, "h": 98 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         },
@@ -132,10 +134,11 @@
           "evolution": "En évolution",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.76, "c": 0.115, "h": 82 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         },
@@ -148,10 +151,11 @@
           "evolution": "Évolué",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.65, "c": 0.125, "h": 67 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         },
@@ -164,10 +168,11 @@
           "evolution": "Très évolué",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.5, "c": 0.075, "h": 58 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         }
@@ -189,10 +194,11 @@
           "evolution": "Jeune",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.83, "c": 0.055, "h": 8 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         },
@@ -205,10 +211,11 @@
           "evolution": "Jeune",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.75, "c": 0.105, "h": 14 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         },
@@ -221,10 +228,11 @@
           "evolution": "Jeune à évolué",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.73, "c": 0.105, "h": 34 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         },
@@ -237,10 +245,11 @@
           "evolution": "En évolution",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.66, "c": 0.125, "h": 45 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         },
@@ -253,10 +262,11 @@
           "evolution": "Évolué",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.6, "c": 0.095, "h": 54 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         }
@@ -278,10 +288,11 @@
           "evolution": "Très jeune",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.43, "c": 0.165, "h": 344 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         },
@@ -294,10 +305,11 @@
           "evolution": "Jeune",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.47, "c": 0.175, "h": 18 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         },
@@ -310,10 +322,11 @@
           "evolution": "En évolution",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.43, "c": 0.145, "h": 29 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         },
@@ -326,10 +339,11 @@
           "evolution": "Évolué",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.48, "c": 0.12, "h": 44 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         },
@@ -342,10 +356,11 @@
           "evolution": "Très évolué",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.39, "c": 0.07, "h": 48 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         }
@@ -367,10 +382,11 @@
           "evolution": "Variable",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.74, "c": 0.125, "h": 82 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         },
@@ -383,10 +399,11 @@
           "evolution": "Variable",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.71, "c": 0.12, "h": 66 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         },
@@ -399,10 +416,11 @@
           "evolution": "Variable",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.64, "c": 0.145, "h": 53 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         },
@@ -415,10 +433,11 @@
           "evolution": "Variable",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.56, "c": 0.13, "h": 43 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         },
@@ -431,10 +450,11 @@
           "evolution": "Variable",
           "status": "didactic",
           "displayModel": { "space": "oklch", "l": 0.46, "c": 0.09, "h": 55 },
+          "glassModel": null,
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.1",
+            "datasetVersion": "0.1.2",
             "sourceRefs": ["robe-internal-v0-1"]
           }
         }
