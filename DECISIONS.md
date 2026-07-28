@@ -92,3 +92,22 @@ version construite localement est celle que publie GitHub Pages.
 **Conséquences** : aucun Worker, serveur Next, stockage Cloudflare, D1, Drizzle
 ou configuration d’hébergement secondaire n’est conservé. La CI exécute la
 suite complète, construit l’artefact Pages puis valide ce même artefact.
+
+## ADR-009 — Le verre est dérivé du spectre, jamais de l’étalon écran
+
+- **Date** : 2026-07-28
+- **Statut** : accepté
+
+Le cœur, le milieu et la frange représentent un même liquide observé selon des
+trajets optiques différents. Chaque zone est donc recalculée par Beer-Lambert,
+longueur d’onde par longueur d’onde, depuis un spectre mesuré. Une
+transformation directe de Lab, LCh, OKLCH, RGB ou hexadécimal est interdite.
+
+La géométrie repose sur un verre ISO 3591, mais son volume, son inclinaison, son
+axe d’observation et ses trajets sont des paramètres propres au protocole Robe
+qui doivent être mesurés et versionnés.
+
+**Conséquences** : un `glassModel` exige une mesure quantifiable, trois
+acquisitions au minimum, une provenance résolue et des trajets ordonnés. Quatre
+vins — un par famille — suffisent à valider le pipeline pilote, sans publication.
+La vue publique exige une couverture atomique de vingt étalons sur vingt.

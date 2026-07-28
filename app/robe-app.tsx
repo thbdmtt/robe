@@ -15,6 +15,7 @@ import {
   librarySummary,
   methodologySources,
   targetProtocol,
+  type ToneStatus,
 } from "../src/data/wine-colors";
 
 type FamilyId = "white" | "rose" | "red" | "maceration";
@@ -27,7 +28,7 @@ type Tone = {
   observation: string;
   memory: string;
   evolution: string;
-  status: "didactic";
+  status: ToneStatus;
   l: number;
   c: number;
   h: number;
@@ -803,7 +804,9 @@ export function RobeApp() {
                     Les coordonnées visibles restent des constructions
                     didactiques. Le schéma accepte désormais des spectres
                     instrumentaux documentés, mais aucune valeur ne changera de
-                    statut sans mesure et provenance complètes.
+                    statut sans mesure et provenance complètes. La vue « Dans
+                    le verre » restera fermée jusqu’à une couverture mesurée de
+                    vingt étalons sur vingt.
                   </p>
                 </section>
               </>

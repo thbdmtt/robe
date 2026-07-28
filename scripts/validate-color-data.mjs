@@ -27,7 +27,12 @@ assert(
 
 assert.match(dataset.schemaVersion, /^\d+\.\d+\.\d+$/);
 assert.match(dataset.datasetVersion, /^\d+\.\d+\.\d+$/);
-assert.equal(dataset.status, "didactic");
+assert(
+  ["didactic", "provisional", "expert-validated", "measured"].includes(
+    dataset.status,
+  ),
+  `statut global inconnu : ${dataset.status}`,
+);
 assert.equal(dataset.methodology.displaySpace, "OKLCH");
 assert.equal(dataset.methodology.measurementReference, null);
 assert.deepEqual(dataset.methodology.targetProtocol.spectralRangeNm, {
@@ -56,6 +61,13 @@ assert.deepEqual(
 
 const identifiers = new Set();
 const sourceIds = new Set();
+const toneCounts = {
+  didactic: 0,
+  provisional: 0,
+  "expert-validated": 0,
+  measured: 0,
+};
+let glassModelCount = 0;
 
 for (const source of dataset.methodology.sources) {
   assert(!sourceIds.has(source.id), `source dupliquée : ${source.id}`);
@@ -75,13 +87,21 @@ for (const family of dataset.families) {
     assert(!identifiers.has(tone.id), `identifiant dupliqué : ${tone.id}`);
     identifiers.add(tone.id);
 
-    assert.equal(tone.status, "didactic");
-    assert.equal(tone.measurement, null);
-    assert.equal(
-      tone.glassModel,
-      null,
-      `${tone.id}: aucun modèle de verre ne peut être publié sans valeurs propres et provenance`,
-    );
+    toneCounts[tone.status] += 1;
+    if (tone.status === "didactic") {
+      assert.equal(
+        tone.measurement,
+        null,
+        `${tone.id}: un repère didactique ne peut pas porter une mesure`,
+      );
+    }
+    if (tone.status === "measured") {
+      assert.notEqual(
+        tone.measurement,
+        null,
+        `${tone.id}: le statut mesuré exige une mesure`,
+      );
+    }
     assert.equal(tone.displayModel.space, "oklch");
     assert(
       Number.isFinite(tone.displayModel.l) &&
@@ -122,10 +142,64 @@ for (const family of dataset.families) {
         `${tone.id}: source de provenance inconnue (${sourceRef})`,
       );
     }
+
+    if (tone.glassModel !== null) {
+      glassModelCount += 1;
+      assert.equal(
+        tone.status,
+        "measured",
+        `${tone.id}: un modèle de verre exige un étalon mesuré`,
+      );
+      assert.notEqual(
+        tone.measurement,
+        null,
+        `${tone.id}: le modèle de verre doit référencer une mesure`,
+      );
+      assert.equal(
+        tone.glassModel.sourceMeasurementId,
+        tone.measurement.id,
+        `${tone.id}: la mesure source du modèle de verre ne correspond pas`,
+      );
+      assert.equal(
+        tone.glassModel.provenance.datasetVersion,
+        dataset.datasetVersion,
+        `${tone.id}: version de provenance du modèle de verre incohérente`,
+      );
+      for (const sourceRef of tone.glassModel.provenance.sourceRefs) {
+        assert(
+          sourceIds.has(sourceRef),
+          `${tone.id}: source du modèle de verre inconnue (${sourceRef})`,
+        );
+      }
+
+      assert(
+        tone.measurement.repeatCount >= 3,
+        `${tone.id}: trois acquisitions indépendantes sont requises pour le modèle de verre`,
+      );
+      const { quantificationLimitPercent, transmittancePercent } =
+        tone.measurement.spectrum;
+      transmittancePercent.forEach((value, index) => {
+        assert(
+          value > quantificationLimitPercent,
+          `${tone.id}: T(${380 + index * 5}) doit dépasser la limite de quantification avant extrapolation`,
+        );
+      });
+
+      const { core, middle, rim } = tone.glassModel.zones;
+      assert(
+        core.opticalPathLengthMm > middle.opticalPathLengthMm &&
+          middle.opticalPathLengthMm > rim.opticalPathLengthMm,
+        `${tone.id}: les trajets doivent respecter cœur > milieu > frange`,
+      );
+    }
   }
 }
 
 assert.equal(identifiers.size, 20);
+assert(
+  glassModelCount === 0 || glassModelCount === identifiers.size,
+  `la vue Dans le verre exige une couverture atomique de 20/20, pas ${glassModelCount}/20`,
+);
 console.log(
-  `Jeu chromatique v${dataset.datasetVersion} conforme au schéma ${dataset.schemaVersion} : ${identifiers.size} teintes didactiques.`,
+  `Jeu chromatique v${dataset.datasetVersion} conforme au schéma ${dataset.schemaVersion} : ${identifiers.size} teintes, ${toneCounts.measured} mesurées, ${glassModelCount} modèles de verre.`,
 );

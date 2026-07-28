@@ -4,11 +4,14 @@ import {
   OIV_D65_10_DEG_WHITE,
   OIV_SPECTRAL_SAMPLE_COUNT,
   assertOivSpectrum,
+  assertSpectrumAboveQuantificationLimit,
   deltaE2000,
   labToLch,
   labToXyz,
   normalizeSpectrumToPathLength,
   normalizeTransmittancePercent,
+  rescaleSpectrumToPathLength,
+  rescaleTransmittancePercent,
   xyzToLab,
   type Lab,
 } from "../src/chromatic";
@@ -103,6 +106,32 @@ test("la transmittance est normalisée par la loi de Beer-Lambert", () => {
   assert.equal(normalizeTransmittancePercent(0, 1), 0);
 });
 
+test("Beer-Lambert recalcule chaque longueur d’onde vers un trajet plus court", () => {
+  assert.ok(
+    Math.abs(rescaleTransmittancePercent(25, 10, 5) - 50) <
+      Number.EPSILON * 10,
+  );
+  assert.ok(
+    Math.abs(
+      rescaleTransmittancePercent(25, 10, 2.5) - 70.71067811865476,
+    ) < 1e-12,
+  );
+
+  const original = 73.25;
+  const normalized = rescaleTransmittancePercent(original, 1, 10);
+  const restored = rescaleTransmittancePercent(normalized, 10, 1);
+  assert.ok(Math.abs(restored - original) < 1e-12);
+});
+
+test("une valeur instrumentale nulle ne fabrique pas une frange plus claire", () => {
+  assert.throws(
+    () => rescaleTransmittancePercent(0, 10, 2),
+    /remesurer l’échantillon/,
+  );
+  assert.equal(rescaleTransmittancePercent(0, 10, 10), 0);
+  assert.equal(rescaleTransmittancePercent(0, 1, 10), 0);
+});
+
 test("un spectre OIV contient 81 valeurs bornées et se normalise", () => {
   const spectrum = Array.from(
     { length: OIV_SPECTRAL_SAMPLE_COUNT },
@@ -114,4 +143,24 @@ test("un spectre OIV contient 81 valeurs bornées et se normalise", () => {
   assert.equal(normalized.length, OIV_SPECTRAL_SAMPLE_COUNT);
   assert.ok(Math.abs(normalized[0] - 10.73741824) < 1e-8);
   assert.throws(() => assertOivSpectrum(spectrum.slice(1)), /81 valeurs/);
+});
+
+test("un spectre de verre doit dépasser la limite de quantification", () => {
+  const spectrum = Array.from(
+    { length: OIV_SPECTRAL_SAMPLE_COUNT },
+    () => 25,
+  );
+  spectrum[12] = 0.2;
+
+  assert.doesNotThrow(() =>
+    assertSpectrumAboveQuantificationLimit(spectrum, 0.1),
+  );
+  assert.throws(
+    () => assertSpectrumAboveQuantificationLimit(spectrum, 0.2),
+    /440 nm ne dépasse pas/,
+  );
+
+  const shortened = rescaleSpectrumToPathLength(spectrum, 10, 5);
+  assert.equal(shortened.length, OIV_SPECTRAL_SAMPLE_COUNT);
+  assert.ok(Math.abs(shortened[0] - 50) < Number.EPSILON * 10);
 });

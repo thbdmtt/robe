@@ -1,5 +1,19 @@
 # Journal du jeu chromatique
 
+## Schéma 1.3.0 — 2026-07-28
+
+- un modèle cœur–milieu–frange ne peut exister que pour un étalon `measured` ;
+- chaque modèle référence son spectre source, le protocole
+  `ROBE-GLASS-SPECTRAL-v0.2` et une géométrie ISO 3591 explicite ;
+- les zones portent leur trajet optique et le statut `spectrally-derived` ;
+- les mesures déclarent désormais leur limite de quantification et leur nombre
+  de répétitions ;
+- la validation impose la correspondance de mesure, des transmittances
+  quantifiables, l’ordre cœur > milieu > frange et une couverture publique
+  `0/20` ou `20/20` ;
+- aucune coordonnée chromatique et aucune version du jeu `0.1.2` n’est
+  modifiée.
+
 ## 0.1.2 — 2026-07-28
 
 - ajout du champ gouverné `glassModel` au schéma `1.2.0` ;

@@ -40,9 +40,10 @@ robe/
 └── .github/workflows/           publication Pages
 ```
 
-La normalisation spectrale, les conversions XYZ/Lab/LCh et CIEDE2000 sont
-implémentés sans dépendance à React. La génération des rendus Display P3/sRGB et
-le gamut mapping restent la prochaine couche scientifique.
+La normalisation spectrale, la remise à l’échelle vers un trajet arbitraire,
+les conversions XYZ/Lab/LCh et CIEDE2000 sont implémentées sans dépendance à
+React. La génération spectre → XYZ, les rendus Display P3/sRGB et le gamut
+mapping restent la prochaine couche scientifique.
 
 ## Flux de données chromatiques
 
@@ -108,7 +109,10 @@ son écart par rapport à la cible sont conservés dans les données générées
 
 La chambre d’observation utilise un fond achromatique uniforme, sans dégradé ni
 motif adjacent. Le rendu « Dans le verre » reste désactivé tant que chaque
-étalon ne possède pas ses propres valeurs cœur, milieu et frange documentées.
+étalon ne possède pas un spectre mesuré admissible, une géométrie documentée et
+ses sorties cœur, milieu et frange régénérables. `GLASS_PROTOCOL.md` fixe une
+validation pilote à quatre vins et une couverture publique atomique de vingt
+étalons.
 
 ## État local
 

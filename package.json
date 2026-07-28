@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "test": "npm run test:data && npm run test:chromatic && npm run test:interface && npm run typecheck && npm run lint && npm run build && npm run test:pages",
     "test:chromatic": "tsx --test tests/chromatic-engine.test.ts",
-    "test:data": "node scripts/validate-color-data.mjs",
+    "test:data": "node scripts/validate-color-data.mjs && node --test tests/data-schema.test.mjs",
     "test:interface": "node --test tests/interface-contract.test.mjs",
     "test:pages": "node scripts/validate-pages-build.mjs",
     "typecheck": "tsc --noEmit",

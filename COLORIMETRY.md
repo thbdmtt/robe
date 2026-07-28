@@ -140,20 +140,40 @@ laboratoire.
 
 ## Modèle « Dans le verre »
 
-Une robe réelle n’est pas uniforme. Un futur modèle emploiera au minimum trois
-zones :
+Une robe réelle n’est pas uniforme parce que le même liquide est observé à
+travers des trajets optiques différents. Le futur modèle emploiera trois zones :
 
 - **cœur** ;
 - **zone médiane** ;
 - **frange**.
 
-Chaque zone devra posséder ses propres coordonnées, son statut et sa provenance.
-L’interpolation s’effectuera dans un espace perceptuel, jamais directement
-entre codes hex.
+Chaque zone est recalculée depuis le spectre mesuré de l’étalon, longueur
+d’onde par longueur d’onde, avec Beer-Lambert. La chaîne correcte est :
+
+```text
+transmittance mesurée
+  → transmittance au trajet de la zone
+  → intégration spectrale XYZ
+  → Lab/LCh D65 10° pour l’analyse
+  → Oklab/OKLCH D65 2° pour l’affichage
+  → Display P3 et sRGB
+```
+
+Il est interdit de déplacer directement un point Lab, LCh ou OKLCH pour
+simuler la profondeur. Une valeur nulle ou sous la limite de quantification ne
+peut pas être extrapolée en une frange plus claire ; l’échantillon doit être
+remesuré dans une cuve plus courte.
+
+La géométrie emploiera un verre ISO 3591 et conservera explicitement le volume,
+l’inclinaison, l’axe de vue et les trois trajets. La norme du verre ne fournit
+pas silencieusement ces paramètres.
 
 Dans le jeu `0.1.2`, `glassModel` vaut explicitement `null` pour chaque étalon.
 La vue n’est donc pas affichée. Il est interdit de fabriquer le cœur ou la
 frange par un décalage générique appliqué à l’étalon uniforme.
+
+Le protocole, le pilote de quatre vins et la condition de publication `20/20`
+sont définis dans `GLASS_PROTOCOL.md`.
 
 La chambre d’observation actuelle utilise un fond achromatique uni `#d8d8d8`,
 sans dégradé, motif, ombre ou anneau adjacent. Sa valeur ne varie pas avec
@@ -184,6 +204,9 @@ Sont désormais automatisés :
 - conformité au schéma JSON ;
 - intégrité des 81 valeurs d’un spectre OIV ;
 - normalisation du trajet optique à 10 mm ;
+- remise à l’échelle vers un trajet plus court ;
+- refus d’une extrapolation depuis un zéro instrumental ;
+- contrôle de la limite de quantification pour le modèle de verre ;
 - conversions XYZ/Lab/LCh ;
 - CIEDE2000 vérifié sur les 34 couples de Sharma, Wu et Dalal.
 
@@ -194,7 +217,8 @@ Restent à mettre en place :
 3. mesure des erreurs de gamut ;
 4. vérification sur les appareils cibles ;
 5. revue par professionnels ;
-6. constitution de la bibliothèque de spectres mesurés.
+6. constitution de la bibliothèque de spectres mesurés ;
+7. mesure et validation de la géométrie cœur–milieu–frange.
 
 ## Références
 

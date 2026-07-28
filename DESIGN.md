@@ -86,11 +86,13 @@ verbal.
 ## Future vue Dans le verre
 
 Cette vue n’est pas active dans la version `0.1.2`. Elle ne pourra être ajoutée
-que lorsque le jeu de données fournira, pour chaque étalon :
+que lorsque le jeu de données fournira, pour les vingt étalons, un modèle
+reproductible conforme à `GLASS_PROTOCOL.md` :
 
-- le cœur ;
-- la zone médiane ;
-- la frange ;
+- un spectre mesuré admissible ;
+- une géométrie identique et versionnée ;
+- les trajets du cœur, de la zone médiane et de la frange ;
+- des couleurs de zone générées spectre par spectre ;
 - un contour de verre constant et très discret ;
 - un fond neutre identique.
 
