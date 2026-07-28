@@ -137,22 +137,56 @@ export function labToLch(lab: Lab): Lch {
   };
 }
 
+export function rescaleTransmittancePercent(
+  transmittancePercent: number,
+  measuredPathLengthMm: number,
+  targetPathLengthMm: number,
+) {
+  assertFinite(transmittancePercent, "La transmittance");
+  assertPositive(measuredPathLengthMm, "Le trajet optique mesuré");
+  assertPositive(targetPathLengthMm, "Le trajet optique cible");
+
+  if (transmittancePercent < 0 || transmittancePercent > 100) {
+    throw new RangeError("La transmittance doit être comprise entre 0 et 100 %.");
+  }
+  if (
+    transmittancePercent === 0 &&
+    targetPathLengthMm < measuredPathLengthMm
+  ) {
+    throw new RangeError(
+      "Une transmittance nulle ne peut pas être extrapolée vers un trajet plus court ; il faut remesurer l’échantillon dans la zone quantifiable de l’instrument.",
+    );
+  }
+  if (transmittancePercent === 0) return 0;
+
+  const ratio = targetPathLengthMm / measuredPathLengthMm;
+  return 100 * (transmittancePercent / 100) ** ratio;
+}
+
+export function rescaleSpectrumToPathLength(
+  transmittancePercent: readonly number[],
+  measuredPathLengthMm: number,
+  targetPathLengthMm: number,
+) {
+  return transmittancePercent.map((value) =>
+    rescaleTransmittancePercent(
+      value,
+      measuredPathLengthMm,
+      targetPathLengthMm,
+    ),
+  );
+}
+
 export function normalizeTransmittancePercent(
   transmittancePercent: number,
   measuredPathLengthMm: number,
   normalizedPathLengthMm = 10,
 ) {
-  assertFinite(transmittancePercent, "La transmittance");
-  assertPositive(measuredPathLengthMm, "Le trajet optique mesuré");
-  assertPositive(normalizedPathLengthMm, "Le trajet optique normalisé");
-
-  if (transmittancePercent < 0 || transmittancePercent > 100) {
-    throw new RangeError("La transmittance doit être comprise entre 0 et 100 %.");
-  }
-  if (transmittancePercent === 0) return 0;
-
-  const ratio = normalizedPathLengthMm / measuredPathLengthMm;
-  return 100 * (transmittancePercent / 100) ** ratio;
+  return rescaleTransmittancePercent(
+    transmittancePercent,
+    measuredPathLengthMm,
+    normalizedPathLengthMm,
+  );
 }
 
 export function normalizeSpectrumToPathLength(
@@ -160,12 +194,10 @@ export function normalizeSpectrumToPathLength(
   measuredPathLengthMm: number,
   normalizedPathLengthMm = 10,
 ) {
-  return transmittancePercent.map((value) =>
-    normalizeTransmittancePercent(
-      value,
-      measuredPathLengthMm,
-      normalizedPathLengthMm,
-    ),
+  return rescaleSpectrumToPathLength(
+    transmittancePercent,
+    measuredPathLengthMm,
+    normalizedPathLengthMm,
   );
 }
 
@@ -183,6 +215,33 @@ export function assertOivSpectrum(
     if (value < 0 || value > 100) {
       throw new RangeError(
         `La transmittance à ${OIV_SPECTRAL_START_NM + index * OIV_SPECTRAL_STEP_NM} nm est hors de [0, 100].`,
+      );
+    }
+  });
+}
+
+export function assertSpectrumAboveQuantificationLimit(
+  transmittancePercent: readonly number[],
+  quantificationLimitPercent: number,
+) {
+  assertOivSpectrum(transmittancePercent);
+  assertFinite(
+    quantificationLimitPercent,
+    "La limite de quantification",
+  );
+  if (
+    quantificationLimitPercent < 0 ||
+    quantificationLimitPercent >= 100
+  ) {
+    throw new RangeError(
+      "La limite de quantification doit être comprise entre 0 inclus et 100 % exclu.",
+    );
+  }
+
+  transmittancePercent.forEach((value, index) => {
+    if (value <= quantificationLimitPercent) {
+      throw new RangeError(
+        `La transmittance à ${OIV_SPECTRAL_START_NM + index * OIV_SPECTRAL_STEP_NM} nm ne dépasse pas la limite de quantification.`,
       );
     }
   });

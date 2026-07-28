@@ -2,6 +2,11 @@ import source from "./wine-colors.json";
 
 export type FamilyId = "white" | "rose" | "red" | "maceration";
 export type IntensityId = "pale" | "medium" | "deep";
+export type ToneStatus =
+  | "didactic"
+  | "provisional"
+  | "expert-validated"
+  | "measured";
 
 export type DisplayModel = {
   space: "oklch";
@@ -10,16 +15,81 @@ export type DisplayModel = {
   h: number;
 };
 
-export type GlassModel = {
-  status: "didactic" | "provisional" | "expert-validated" | "measured";
-  core: DisplayModel;
-  middle: DisplayModel;
-  rim: DisplayModel;
-  provenance: {
-    method: string;
-    datasetVersion: string;
-    sourceRefs: string[];
+export type Provenance = {
+  method: string;
+  datasetVersion: string;
+  sourceRefs: string[];
+};
+
+export type Measurement = {
+  id: string;
+  measuredAt: string;
+  instrument: {
+    manufacturer: string;
+    model: string;
+    serial?: string;
+    calibration: string;
   };
+  sample: {
+    clarified: boolean;
+    degassed: boolean;
+    temperatureC?: number;
+    notes?: string;
+  };
+  repeatCount: number;
+  spectrum: {
+    startNm: 380;
+    endNm: 780;
+    stepNm: 5;
+    measuredPathLengthMm: number;
+    normalizedPathLengthMm: 10;
+    quantificationLimitPercent: number;
+    transmittancePercent: number[];
+  };
+  lab: {
+    l: number;
+    a: number;
+    b: number;
+    illuminant: "D65";
+    observerDeg: 10;
+    normalizedPathLengthMm: 10;
+  };
+};
+
+export type GlassZone = {
+  status: "spectrally-derived";
+  opticalPathLengthMm: number;
+  displayModel: DisplayModel;
+};
+
+export type GlassModel = {
+  status: "spectrally-derived";
+  protocol: "ROBE-GLASS-SPECTRAL-v0.2";
+  sourceMeasurementId: string;
+  geometry: {
+    glassStandard: "ISO-3591:1977";
+    fillVolumeMl: number;
+    tiltDeg: number;
+    viewingAxis: {
+      elevationDeg: number;
+      azimuthDeg: number;
+      referenceFrame: string;
+    };
+    background: "achromatic-uniform";
+    pathLengthMethod: string;
+  };
+  derivation: {
+    method: "beer-lambert-per-wavelength";
+    input: "raw-transmittance-spectrum";
+    analysisObserverDeg: 10;
+    displayObserverDeg: 2;
+  };
+  zones: {
+    core: GlassZone;
+    middle: GlassZone;
+    rim: GlassZone;
+  };
+  provenance: Provenance;
 };
 
 export type Tone = {
@@ -29,16 +99,13 @@ export type Tone = {
   observation: string;
   memory: string;
   evolution: string;
-  status: "didactic";
+  status: ToneStatus;
   l: number;
   c: number;
   h: number;
   glassModel: GlassModel | null;
-  provenance: {
-    method: string;
-    datasetVersion: string;
-    sourceRefs: string[];
-  };
+  measurement: Measurement | null;
+  provenance: Provenance;
 };
 
 export type Family = {
@@ -93,11 +160,12 @@ export const families = source.families.map((family) => ({
     observation: tone.observation,
     memory: tone.memory,
     evolution: tone.evolution,
-    status: tone.status as "didactic",
+    status: tone.status as ToneStatus,
     l: tone.displayModel.l,
     c: tone.displayModel.c,
     h: tone.displayModel.h,
     glassModel: tone.glassModel as GlassModel | null,
+    measurement: tone.measurement as Measurement | null,
     provenance: tone.provenance,
   })),
 })) satisfies Family[];

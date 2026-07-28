@@ -101,7 +101,9 @@ elles restent accessibles.
 - réseau social et contenu communautaire.
 
 La vue cœur–milieu–frange reste également hors périmètre tant que ses valeurs
-propres à chaque étalon ne sont pas publiées avec statut et provenance.
+propres à chaque étalon ne sont pas dérivées de spectres mesurés selon
+`GLASS_PROTOCOL.md`, publiées avec statut et provenance, et disponibles pour
+les vingt étalons.
 
 Ces exclusions protègent la vocation de Robe : être une référence visuelle
 stable. Les exercices appartiennent à L’Œil.

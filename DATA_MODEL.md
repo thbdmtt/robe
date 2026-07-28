@@ -14,7 +14,7 @@ src/data/
 └── CHANGELOG.md                 changements sémantiques et chromatiques
 
 src/chromatic/
-├── colorimetry.ts               normalisation, XYZ/Lab/LCh et CIEDE2000
+├── colorimetry.ts               trajets optiques, XYZ/Lab/LCh et CIEDE2000
 └── index.ts                     API publique du moteur
 ```
 
@@ -24,7 +24,7 @@ ne peut pas être résolue ou si une mesure spectrale ne contient pas exactement
 
 ## Jeu courant
 
-La version de schéma `1.2.0` et le jeu `0.1.2` contiennent :
+La version de schéma `1.3.0` et le jeu `0.1.2` contiennent :
 
 - quatre familles ordonnées ;
 - cinq teintes didactiques par famille ;
@@ -97,18 +97,60 @@ validée dans son domaine numérique et rendue sans écrêtage silencieux.
 
 ```ts
 type GlassModel = {
-  status: "didactic" | "provisional" | "expert-validated" | "measured";
-  core: DisplayModel;
-  middle: DisplayModel;
-  rim: DisplayModel;
+  status: "spectrally-derived";
+  protocol: "ROBE-GLASS-SPECTRAL-v0.2";
+  sourceMeasurementId: string;
+  geometry: {
+    glassStandard: "ISO-3591:1977";
+    fillVolumeMl: number;
+    tiltDeg: number;
+    viewingAxis: {
+      elevationDeg: number;
+      azimuthDeg: number;
+      referenceFrame: string;
+    };
+    background: "achromatic-uniform";
+    pathLengthMethod: string;
+  };
+  derivation: {
+    method: "beer-lambert-per-wavelength";
+    input: "raw-transmittance-spectrum";
+    analysisObserverDeg: 10;
+    displayObserverDeg: 2;
+  };
+  zones: {
+    core: GlassZone;
+    middle: GlassZone;
+    rim: GlassZone;
+  };
   provenance: Provenance;
+};
+
+type GlassZone = {
+  status: "spectrally-derived";
+  opticalPathLengthMm: number;
+  displayModel: DisplayModel;
 };
 ```
 
-Chaque zone doit posséder ses propres coordonnées et sa provenance. La valeur
-est actuellement `null` pour les vingt teintes : l’interface ne propose donc
-pas de vue « Dans le verre ». Aucun décalage générique de luminosité, chroma ou
-teinte ne peut remplacer ces données.
+Les coordonnées propres aux zones sont des sorties générées. Leur source est
+obligatoirement le spectre brut référencé par `sourceMeasurementId`, remis à
+l’échelle longueur d’onde par longueur d’onde selon le trajet de chaque zone.
+Le schéma interdit désormais un `glassModel` sur une teinte qui n’est pas
+`measured`.
+
+La validation ajoute les invariants que JSON Schema ne peut pas exprimer seul :
+
+- l’identifiant source correspond à la mesure du même étalon ;
+- trois acquisitions au minimum sont disponibles ;
+- chaque transmittance dépasse la limite de quantification ;
+- `cœur > milieu > frange > 0` pour les trajets ;
+- la couverture publiée vaut soit `0/20`, soit `20/20`.
+
+La valeur est actuellement `null` pour les vingt teintes : l’interface ne
+propose donc pas de vue « Dans le verre ». Aucun décalage générique de
+luminosité, chroma ou teinte ne peut remplacer ces données. Le contrat
+d’acquisition complet est décrit dans `GLASS_PROTOCOL.md`.
 
 ## Mesures
 
@@ -119,10 +161,16 @@ OIV-MA-AS2-11 :
 - préparation et température éventuelle de l’échantillon ;
 - transmittance de 380 à 780 nm par pas de 5 nm ;
 - trajet optique mesuré et normalisation à 10 mm ;
+- limite de quantification instrumentale et nombre de répétitions ;
 - coordonnées Lab D65/10°.
 
 Une teinte au statut `measured` doit contenir cet objet. Une teinte `didactic`
 doit conserver `measurement: null`.
+
+Une mesure peut conserver une valeur censurée ou insuffisamment quantifiée à
+des fins d’archive analytique. Elle ne peut toutefois pas servir de source à un
+`glassModel` tant qu’une nouvelle acquisition sur un trajet plus court ne place
+pas toutes les longueurs d’onde au-dessus de la limite de quantification.
 
 ## Provenance
 

@@ -237,6 +237,18 @@
               "measurement": { "$ref": "#/$defs/measurement" }
             }
           }
+        },
+        {
+          "if": {
+            "properties": { "glassModel": { "type": "object" } },
+            "required": ["glassModel"]
+          },
+          "then": {
+            "properties": {
+              "status": { "const": "measured" },
+              "measurement": { "$ref": "#/$defs/measurement" }
+            }
+          }
         }
       ]
     },
@@ -254,15 +266,102 @@
     "glassModel": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "core", "middle", "rim", "provenance"],
+      "required": [
+        "status",
+        "protocol",
+        "sourceMeasurementId",
+        "geometry",
+        "derivation",
+        "zones",
+        "provenance"
+      ],
       "properties": {
-        "status": {
-          "enum": ["didactic", "provisional", "expert-validated", "measured"]
+        "status": { "const": "spectrally-derived" },
+        "protocol": { "const": "ROBE-GLASS-SPECTRAL-v0.2" },
+        "sourceMeasurementId": { "$ref": "#/$defs/identifier" },
+        "geometry": { "$ref": "#/$defs/glassGeometry" },
+        "derivation": { "$ref": "#/$defs/glassDerivation" },
+        "zones": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["core", "middle", "rim"],
+          "properties": {
+            "core": { "$ref": "#/$defs/glassZone" },
+            "middle": { "$ref": "#/$defs/glassZone" },
+            "rim": { "$ref": "#/$defs/glassZone" }
+          }
         },
-        "core": { "$ref": "#/$defs/displayModel" },
-        "middle": { "$ref": "#/$defs/displayModel" },
-        "rim": { "$ref": "#/$defs/displayModel" },
         "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "glassGeometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "glassStandard",
+        "fillVolumeMl",
+        "tiltDeg",
+        "viewingAxis",
+        "background",
+        "pathLengthMethod"
+      ],
+      "properties": {
+        "glassStandard": { "const": "ISO-3591:1977" },
+        "fillVolumeMl": { "type": "number", "exclusiveMinimum": 0 },
+        "tiltDeg": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "viewingAxis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["elevationDeg", "azimuthDeg", "referenceFrame"],
+          "properties": {
+            "elevationDeg": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "azimuthDeg": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "referenceFrame": { "type": "string", "minLength": 1 }
+          }
+        },
+        "background": { "const": "achromatic-uniform" },
+        "pathLengthMethod": { "type": "string", "minLength": 1 }
+      }
+    },
+    "glassDerivation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "input",
+        "analysisObserverDeg",
+        "displayObserverDeg"
+      ],
+      "properties": {
+        "method": { "const": "beer-lambert-per-wavelength" },
+        "input": { "const": "raw-transmittance-spectrum" },
+        "analysisObserverDeg": { "const": 10 },
+        "displayObserverDeg": { "const": 2 }
+      }
+    },
+    "glassZone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "opticalPathLengthMm", "displayModel"],
+      "properties": {
+        "status": { "const": "spectrally-derived" },
+        "opticalPathLengthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "displayModel": { "$ref": "#/$defs/displayModel" }
       }
     },
     "provenance": {
@@ -289,7 +388,8 @@
         "instrument",
         "sample",
         "spectrum",
-        "lab"
+        "lab",
+        "repeatCount"
       ],
       "properties": {
         "id": { "$ref": "#/$defs/identifier" },
@@ -316,6 +416,10 @@
             "notes": { "type": "string" }
           }
         },
+        "repeatCount": {
+          "type": "integer",
+          "minimum": 1
+        },
         "spectrum": {
           "type": "object",
           "additionalProperties": false,
@@ -325,6 +429,7 @@
             "stepNm",
             "measuredPathLengthMm",
             "normalizedPathLengthMm",
+            "quantificationLimitPercent",
             "transmittancePercent"
           ],
           "properties": {
@@ -337,6 +442,11 @@
               "maximum": 10
             },
             "normalizedPathLengthMm": { "const": 10 },
+            "quantificationLimitPercent": {
+              "type": "number",
+              "minimum": 0,
+              "exclusiveMaximum": 100
+            },
             "transmittancePercent": {
               "type": "array",
               "minItems": 81,

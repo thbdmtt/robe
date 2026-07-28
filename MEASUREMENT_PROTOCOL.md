@@ -15,7 +15,8 @@ La méthode cible est `OIV-MA-AS2-11`, type I, révision R2009.
 - cuves appariées de 1, 2 ou 10 mm ;
 - eau distillée pour établir la ligne de base ;
 - identification du fabricant, du modèle, du numéro de série si disponible et
-  de la dernière calibration.
+  de la dernière calibration ;
+- limite de quantification documentée pour la configuration employée.
 
 ## Préparation de l’échantillon
 
@@ -33,10 +34,16 @@ La méthode cible est `OIV-MA-AS2-11`, type I, révision R2009.
 - utiliser l’eau distillée dans une cuve de même trajet optique comme blanc ;
 - choisir D65 et l’observateur standard 10° ;
 - utiliser en principe 10 mm pour les blancs et rosés, et 1 mm pour les rouges
-  très intenses, sans dépasser la zone linéaire de l’instrument.
+  très intenses, sans dépasser la zone linéaire de l’instrument ;
+- conserver le nombre d’acquisitions indépendantes.
 
 Une série incomplète, une longueur d’onde manquante ou une transmittance hors de
 `[0, 100] %` est refusée par le schéma.
+
+Une valeur à zéro ou sous la limite de quantification peut être archivée avec
+la mesure, mais elle n’est pas exploitable pour un modèle « Dans le verre ».
+L’échantillon doit alors être remesuré dans une cuve plus courte. Robe
+n’invente pas une valeur positive à la place.
 
 ## Normalisation du trajet optique
 
@@ -79,6 +86,7 @@ Une référence ne peut devenir `measured` que si elle possède :
 
 - les 81 transmittances brutes ;
 - le trajet optique mesuré et sa normalisation à 10 mm ;
+- la limite de quantification et le nombre de répétitions ;
 - les métadonnées de l’instrument et de la calibration ;
 - les conditions de préparation de l’échantillon ;
 - les coordonnées Lab OIV assorties de D65 et 10° ;
@@ -87,6 +95,10 @@ Une référence ne peut devenir `measured` que si elle possède :
 
 Une mesure réelle reste un échantillon. Elle ne devient un étalon de vocabulaire
 qu’après revue et décision explicite.
+
+Le passage d’une mesure à des zones cœur–milieu–frange relève du contrat séparé
+[`GLASS_PROTOCOL.md`](./GLASS_PROTOCOL.md). Il exige un calcul spectral par
+longueur d’onde et ne peut jamais partir du triplet Lab agrégé.
 
 ## Références
 

@@ -69,11 +69,12 @@ La version `0.1.2` contient vingt constructions didactiques en OKLCH. Le script
 notamment de publier une teinte sans statut ou en la présentant par erreur
 comme une mesure.
 
-Le schéma `1.2.0` formalise aussi les futures mesures OIV : 81 valeurs de
+Le schéma `1.3.0` formalise aussi les futures mesures OIV : 81 valeurs de
 transmittance, trajet optique, instrument, préparation de l’échantillon et Lab
-D65/10°. Il impose également `glassModel: null` tant qu’aucune valeur propre à
-chaque zone du verre n’est publiée. Le moteur indépendant de l’interface
-normalise les spectres, convertit XYZ/Lab et calcule CIEDE2000.
+D65/10°. Un futur `glassModel` ne peut plus contenir trois couleurs isolées :
+il doit référencer un spectre mesuré, une géométrie explicite et une dérivation
+Beer-Lambert par longueur d’onde. Le moteur indépendant de l’interface remet
+les spectres à l’échelle, convertit XYZ/Lab et calcule CIEDE2000.
 
 ## Principes
 
@@ -94,6 +95,8 @@ normalise les spectres, convertit XYZ/Lab et calcule CIEDE2000.
 - [COLORIMETRY.md](./COLORIMETRY.md) — contrat de précision chromatique ;
 - [MEASUREMENT_PROTOCOL.md](./MEASUREMENT_PROTOCOL.md) — protocole d’acquisition
   et conditions du statut mesuré ;
+- [GLASS_PROTOCOL.md](./GLASS_PROTOCOL.md) — géométrie, calcul spectral et
+  seuils de la future vue « Dans le verre » ;
 - [DATA_MODEL.md](./DATA_MODEL.md) — structure et versionnement des données ;
 - [DECISIONS.md](./DECISIONS.md) — décisions structurantes du projet.
 
