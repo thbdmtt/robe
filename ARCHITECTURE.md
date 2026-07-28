@@ -82,6 +82,26 @@ Chaque publication produit un artefact autonome, par exemple
 L’Œil consomme une version épinglée de cet artefact. Il ne modifie et ne
 redéfinit jamais une couleur.
 
+### Artefact d’entraînement publié
+
+`npm run artifact:training` produit dans
+`public/artifacts/robe-training/<datasetVersion>/` trois fichiers versionnés :
+
+- `robe-training-artifact.json`, qui contient le dataset canonique inchangé et
+  un catalogue déterministe des stimuli teinte × intensité ;
+- `wine-colors.schema.json`, copie canonique du schéma correspondant ;
+- `manifest.json`, qui fixe versions, révision Git de la source, compatibilité
+  du lecteur, taille exacte et SHA-256 de l’artefact.
+
+La révision source est le dernier commit ayant modifié le dataset ou son
+schéma. Le catalogue est construit par une fonction pure sans dépendance à
+React. Les trois intensités restent les transformations explicites du dataset :
+aucune coordonnée chromatique nouvelle n’est définie par le générateur.
+
+Ces fichiers sont inclus dans la sortie statique de Robe et peuvent aussi être
+attachés tels quels à une release. Un test régénère leurs octets et refuse toute
+dérive.
+
 ## Moteur colorimétrique
 
 Le moteur est un module sans dépendance à l’interface. Il assure :
