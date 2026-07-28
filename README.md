@@ -43,10 +43,34 @@ npm run dev
 Contrôler puis construire la version de production :
 
 ```bash
+npm run test:data
 npm run lint
 npm run build
 node --test tests/rendered-html.test.mjs
 ```
+
+Construire exactement la version publiée sous GitHub Pages :
+
+```bash
+GITHUB_PAGES_BASE_PATH=/robe/ npm run build:pages
+GITHUB_PAGES_BASE_PATH=/robe/ npm run test:pages
+```
+
+Un envoi sur `main` déclenche
+[`deploy-pages.yml`](./.github/workflows/deploy-pages.yml). Le workflow valide
+les données, le code et la construction statique avant toute publication.
+
+## Données chromatiques
+
+La source utilisée par l’interface se trouve dans
+[`src/data/wine-colors.json`](./src/data/wine-colors.json). Elle porte
+séparément les versions du schéma et du jeu de données, le statut, la méthode
+d’obtention et la provenance de chaque teinte.
+
+La version `0.1.0` contient vingt constructions didactiques en OKLCH. Le script
+[`scripts/validate-color-data.mjs`](./scripts/validate-color-data.mjs) empêche
+notamment de publier une teinte sans statut ou en la présentant par erreur
+comme une mesure.
 
 ## Principes
 

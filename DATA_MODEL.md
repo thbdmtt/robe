@@ -11,20 +11,46 @@ Le jeu de données distingue :
 
 Cette séparation évite de confondre « rubis » avec une couleur unique.
 
-## Artefacts projetés
+## Artefacts actuels
 
 ```text
 src/data/
-├── wine-colors.schema.json      schéma de validation
-├── wine-colors.source.json      source canonique éditable
-├── wine-colors.public.json      artefact généré pour les deux PWA
+├── wine-colors.json             source canonique éditable
+├── wine-colors.ts               types et adaptation pour l’interface
 └── CHANGELOG.md                 changements sémantiques et chromatiques
+
+scripts/
+└── validate-color-data.mjs      contrôle bloquant avant publication
 ```
 
-L’artefact public doit pouvoir être copié et utilisé hors connexion sans accès
-à Robe.
+La version `0.1.0` est volontairement plus simple que le modèle scientifique
+cible ci-dessous. Chaque teinte possède néanmoins un statut `didactic`, une
+mesure explicitement nulle et une provenance. L’interface importe cette source
+au lieu de redéfinir ses couleurs.
 
-## Enveloppe du jeu de données
+## Enveloppe actuelle
+
+```ts
+type WineColorDataset = {
+  schemaVersion: string;
+  datasetVersion: string;
+  releasedAt: string;
+  status: "didactic";
+  methodology: {
+    kind: "screen-reference";
+    displaySpace: "OKLCH";
+    measurementReference: null;
+  };
+  intensityOptions: IntensityOption[];
+  families: Family[];
+};
+```
+
+Les coordonnées `displayModel` sont des paramètres de rendu, et non des mesures
+Lab ou spectrales. Le passage au modèle instrumenté changera explicitement le
+statut et la provenance des étalons concernés.
+
+## Enveloppe scientifique cible
 
 ```ts
 type WineColorDataset = {
@@ -42,7 +68,7 @@ type WineColorDataset = {
 contenu. Une modification perceptible d’un étalon change obligatoirement la
 version du jeu de données.
 
-## Méthodologie
+## Méthodologie cible
 
 ```ts
 type Methodology = {
@@ -232,4 +258,3 @@ pas être comparé silencieusement.
 - provenance et statut renseignés ;
 - identifiants inchangés lors d’une mise à jour compatible ;
 - absence de valeurs CSS écrites comme source.
-

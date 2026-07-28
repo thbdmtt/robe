@@ -1,11 +1,11 @@
 {
-  "id": "/",
+  "id": "./",
   "name": "Robe — Atlas chromatique du vin",
   "short_name": "Robe",
   "description": "Un atlas plein écran pour observer, comparer et nommer les couleurs du vin.",
   "lang": "fr",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#08100e",
@@ -13,23 +13,22 @@
   "categories": ["education", "food", "reference"],
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/maskable-icon-512.png",
+      "src": "./maskable-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }
   ]
 }
-

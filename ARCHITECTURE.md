@@ -11,37 +11,36 @@ L’architecture doit privilégier :
 - l’absence de compte et de serveur applicatif ;
 - une base partageable avec L’Œil sans dupliquer les décisions chromatiques.
 
-## Socle envisagé
+## Socle actuel
 
 - TypeScript ;
-- React avec rendu statique ;
-- export de fichiers autonomes pour l’hébergement ;
+- React 19 ;
+- vinext pour la version applicative et Vite pour l’export GitHub Pages ;
+- export statique autonome compatible avec un sous-chemin ;
 - manifeste PWA et service worker ;
 - stockage local limité aux préférences ;
-- tests unitaires du moteur colorimétrique ;
 - tests d’intégrité du jeu de données.
 
-Le choix exact de la version du framework sera fait au moment du scaffolding.
-L’architecture doit rester compatible avec un hébergement statique sous un
-sous-chemin.
+Le déploiement Pages est construit avec une base fournie par
+`actions/configure-pages`. Le manifeste, l’enregistrement du service worker et
+son cache utilisent tous cette base au lieu de supposer un hébergement à la
+racine.
 
-## Découpage projeté
+## Découpage actuel
 
 ```text
 robe/
-├── app/ ou src/app/             interface et routes
-├── src/
-│   ├── chromatic/               conversions, gamut et différences de couleur
-│   ├── atlas/                   navigation et vues de l’atlas
-│   ├── glass/                   modèle cœur–zone médiane–frange
-│   ├── data/                    source canonique et schémas
-│   └── pwa/                     installation et état hors connexion
+├── app/                         interface et styles
+├── github-pages/                point d’entrée statique GitHub Pages
+├── src/data/                    source chromatique canonique et historique
 ├── public/                      manifeste, icônes et ressources statiques
-├── scripts/                     validation et publication des données
-└── tests/                       colorimétrie, données, interface et PWA
+├── scripts/                     validations des données et de l’export
+├── tests/                       tests de rendu
+└── .github/workflows/           publication Pages
 ```
 
-Cette arborescence est une cible. Elle sera créée avec l’application, pas avant.
+Les modules de conversion colorimétrique, de gamut et de différence de couleur
+décrits plus bas restent la prochaine couche scientifique à implémenter.
 
 ## Flux de données chromatiques
 
@@ -153,4 +152,3 @@ Avant publication :
 Robe n’a besoin d’aucune donnée personnelle. Aucun outil de suivi n’est prévu
 par défaut. Toute télémétrie future devra être facultative, documentée et sans
 effet sur le fonctionnement hors connexion.
-

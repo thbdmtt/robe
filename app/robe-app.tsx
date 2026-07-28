@@ -9,9 +9,13 @@ import {
   useRef,
   useState,
 } from "react";
+import {
+  datasetVersion,
+  families as canonicalFamilies,
+  intensityOptions as canonicalIntensityOptions,
+} from "@/src/data/wine-colors";
 
 type FamilyId = "white" | "rose" | "red" | "maceration";
-type IntensityId = "pale" | "medium" | "deep";
 type ViewMode = "standard" | "glass";
 type PanelId = "detail" | "method" | "install" | null;
 
@@ -41,318 +45,8 @@ type InstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
-const families: Family[] = [
-  {
-    id: "white",
-    label: "Blancs",
-    section: "01",
-    descriptor: "De la fraîcheur végétale à l’ambre",
-    introduction:
-      "Chez les blancs, l’œil suit surtout la montée du jaune, puis de l’or et des tonalités ambrées.",
-    tones: [
-      {
-        id: "yellow-green",
-        label: "Jaune-vert",
-        shortLabel: "Vert",
-        observation:
-          "Un jaune très clair traversé d’une nuance verte, fréquent dans les robes les plus jeunes.",
-        memory: "La lumière d’une peau de citron vert.",
-        evolution: "Jeune",
-        l: 0.87,
-        c: 0.075,
-        h: 112,
-      },
-      {
-        id: "lemon",
-        label: "Jaune citron",
-        shortLabel: "Citron",
-        observation:
-          "Le jaune devient plus lisible sans perdre sa fraîcheur ni basculer vers le doré.",
-        memory: "La chair pâle d’un citron fraîchement coupé.",
-        evolution: "Jeune",
-        l: 0.84,
-        c: 0.09,
-        h: 98,
-      },
-      {
-        id: "gold",
-        label: "Or",
-        shortLabel: "Or",
-        observation:
-          "Une robe plus chaude et lumineuse, où le jaune gagne en densité et en profondeur.",
-        memory: "Un métal doré éclairé par une lumière douce.",
-        evolution: "En évolution",
-        l: 0.76,
-        c: 0.115,
-        h: 82,
-      },
-      {
-        id: "amber",
-        label: "Ambré",
-        shortLabel: "Ambré",
-        observation:
-          "Le jaune se rapproche de l’orange avec une sensation de matière plus profonde.",
-        memory: "La transparence chaude d’une résine d’ambre.",
-        evolution: "Évolué",
-        l: 0.65,
-        c: 0.125,
-        h: 67,
-      },
-      {
-        id: "brown-white",
-        label: "Brun",
-        shortLabel: "Brun",
-        observation:
-          "La luminosité baisse et la robe prend une dominante brune nettement évoluée.",
-        memory: "Un caramel brun vu en transparence.",
-        evolution: "Très évolué",
-        l: 0.5,
-        c: 0.075,
-        h: 58,
-      },
-    ],
-  },
-  {
-    id: "rose",
-    label: "Rosés",
-    section: "02",
-    descriptor: "Du pétale au rose orangé",
-    introduction:
-      "Les rosés s’organisent entre la fraîcheur du rose, la douceur du saumon et les nuances orangées.",
-    tones: [
-      {
-        id: "petal",
-        label: "Pétale",
-        shortLabel: "Pétale",
-        observation:
-          "Un rose presque transparent, à peine posé sur une base claire et lumineuse.",
-        memory: "L’envers d’un pétale de rose pâle.",
-        evolution: "Jeune",
-        l: 0.83,
-        c: 0.055,
-        h: 8,
-      },
-      {
-        id: "pink",
-        label: "Rose",
-        shortLabel: "Rose",
-        observation:
-          "Une teinte franchement rosée, fraîche et nette, sans dominante orangée.",
-        memory: "Un pétale rose éclairé à contre-jour.",
-        evolution: "Jeune",
-        l: 0.75,
-        c: 0.105,
-        h: 14,
-      },
-      {
-        id: "salmon",
-        label: "Saumon",
-        shortLabel: "Saumon",
-        observation:
-          "Le rose s’adoucit d’une composante orangée, sans devenir franchement cuivré.",
-        memory: "Une chair de saumon très claire.",
-        evolution: "Jeune à évolué",
-        l: 0.73,
-        c: 0.105,
-        h: 34,
-      },
-      {
-        id: "pink-orange",
-        label: "Rose orangé",
-        shortLabel: "Orangé",
-        observation:
-          "La composante orange domine désormais le rose et réchauffe nettement la robe.",
-        memory: "La lumière d’un coucher de soleil filtrée par du rose.",
-        evolution: "En évolution",
-        l: 0.66,
-        c: 0.125,
-        h: 45,
-      },
-      {
-        id: "onion-skin",
-        label: "Pelure d’oignon",
-        shortLabel: "Pelure",
-        observation:
-          "Une nuance cuivrée, douce et légèrement brune, à la frontière du rose et de l’ambre.",
-        memory: "La peau sèche et brillante d’un oignon rosé.",
-        evolution: "Évolué",
-        l: 0.6,
-        c: 0.095,
-        h: 54,
-      },
-    ],
-  },
-  {
-    id: "red",
-    label: "Rouges",
-    section: "03",
-    descriptor: "Du violacé au tuilé",
-    introduction:
-      "Chez les rouges, observez le déplacement progressif du bleu vers l’orange, surtout dans la frange.",
-    tones: [
-      {
-        id: "purple",
-        label: "Violacé",
-        shortLabel: "Violacé",
-        observation:
-          "Un rouge froid où la composante bleue reste évidente, particulièrement sur la frange.",
-        memory: "Le reflet violet d’une mûre très mûre.",
-        evolution: "Très jeune",
-        l: 0.43,
-        c: 0.165,
-        h: 344,
-      },
-      {
-        id: "ruby",
-        label: "Rubis",
-        shortLabel: "Rubis",
-        observation:
-          "Un rouge vif et équilibré, moins bleuté que le violacé et encore sans nuance orangée.",
-        memory: "Une pierre de rubis traversée par la lumière.",
-        evolution: "Jeune",
-        l: 0.47,
-        c: 0.175,
-        h: 18,
-      },
-      {
-        id: "garnet",
-        label: "Grenat",
-        shortLabel: "Grenat",
-        observation:
-          "Le rouge devient plus chaud et contenu ; la frange commence à perdre son éclat bleuté.",
-        memory: "Une pierre de grenat sombre, plus chaude que le rubis.",
-        evolution: "En évolution",
-        l: 0.43,
-        c: 0.145,
-        h: 29,
-      },
-      {
-        id: "tawny",
-        label: "Tuilé",
-        shortLabel: "Tuilé",
-        observation:
-          "Une dominante orange-brun se lit sur la frange tandis que le cœur conserve encore du rouge.",
-        memory: "La chaleur mate d’une tuile ancienne après la pluie.",
-        evolution: "Évolué",
-        l: 0.48,
-        c: 0.12,
-        h: 44,
-      },
-      {
-        id: "brown-red",
-        label: "Brun",
-        shortLabel: "Brun",
-        observation:
-          "Le rouge s’efface au profit du brun, avec une baisse nette de chroma et de luminosité.",
-        memory: "Un bois sombre poli par le temps.",
-        evolution: "Très évolué",
-        l: 0.39,
-        c: 0.07,
-        h: 48,
-      },
-    ],
-  },
-  {
-    id: "maceration",
-    label: "Macération",
-    section: "04",
-    descriptor: "De l’or profond au cuivré",
-    introduction:
-      "Les vins de macération prolongent le registre des blancs vers l’orange, le cuivre et l’ambre brun.",
-    tones: [
-      {
-        id: "deep-gold",
-        label: "Or profond",
-        shortLabel: "Or",
-        observation:
-          "Un or dense et soutenu, plus intense qu’un blanc doré mais encore sans orange dominant.",
-        memory: "Un miel clair tenu face à la lumière.",
-        evolution: "Variable",
-        l: 0.74,
-        c: 0.125,
-        h: 82,
-      },
-      {
-        id: "apricot",
-        label: "Abricot",
-        shortLabel: "Abricot",
-        observation:
-          "Une nuance douce entre le jaune et l’orange, encore claire et légèrement rosée.",
-        memory: "La chair lumineuse d’un abricot mûr.",
-        evolution: "Variable",
-        l: 0.71,
-        c: 0.12,
-        h: 66,
-      },
-      {
-        id: "orange",
-        label: "Orange",
-        shortLabel: "Orange",
-        observation:
-          "La composante orange est franche, sans la profondeur métallique du cuivre.",
-        memory: "Une écorce d’orange éclairée en transparence.",
-        evolution: "Variable",
-        l: 0.64,
-        c: 0.145,
-        h: 53,
-      },
-      {
-        id: "copper",
-        label: "Cuivré",
-        shortLabel: "Cuivré",
-        observation:
-          "Une tonalité orange-rouge plus sombre, évoquant un métal chaud et patiné.",
-        memory: "Une feuille de cuivre sous une lumière diffuse.",
-        evolution: "Variable",
-        l: 0.56,
-        c: 0.13,
-        h: 43,
-      },
-      {
-        id: "brown-amber",
-        label: "Ambre brun",
-        shortLabel: "Ambre",
-        observation:
-          "L’orange se densifie et se rapproche du brun tout en conservant une transparence chaude.",
-        memory: "Une résine ancienne, sombre au cœur et claire sur le bord.",
-        evolution: "Variable",
-        l: 0.46,
-        c: 0.09,
-        h: 55,
-      },
-    ],
-  },
-];
-
-const intensityOptions: Array<{
-  id: IntensityId;
-  label: string;
-  technical: string;
-  lightnessDelta: number;
-  chromaScale: number;
-}> = [
-  {
-    id: "pale",
-    label: "Pâle",
-    technical: "Faible profondeur",
-    lightnessDelta: 0.085,
-    chromaScale: 0.62,
-  },
-  {
-    id: "medium",
-    label: "Moyenne",
-    technical: "Profondeur médiane",
-    lightnessDelta: 0,
-    chromaScale: 1,
-  },
-  {
-    id: "deep",
-    label: "Profonde",
-    technical: "Forte profondeur",
-    lightnessDelta: -0.085,
-    chromaScale: 1.13,
-  },
-];
+const families: Family[] = canonicalFamilies;
+const intensityOptions = canonicalIntensityOptions;
 
 const initialToneMap: Record<FamilyId, number> = {
   white: 0,
@@ -466,7 +160,16 @@ export function RobeApp() {
     window.addEventListener("beforeinstallprompt", handleInstall);
 
     if ("serviceWorker" in navigator) {
-      void navigator.serviceWorker.register("/sw.js");
+      const baseUrl =
+        (
+          import.meta as ImportMeta & {
+            env?: { BASE_URL?: string };
+          }
+        ).env?.BASE_URL ?? "/";
+      const normalizedBase = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+      void navigator.serviceWorker.register(`${normalizedBase}sw.js`, {
+        scope: normalizedBase,
+      });
     }
 
     queueMicrotask(() => {
@@ -739,7 +442,7 @@ export function RobeApp() {
             </div>
             <div>
               <dt>Référence</dt>
-              <dd>Didactique · v0.1</dd>
+              <dd>Didactique · v{datasetVersion}</dd>
             </div>
           </dl>
 

@@ -1,0 +1,58 @@
+import source from "./wine-colors.json";
+
+export type FamilyId = "white" | "rose" | "red" | "maceration";
+export type IntensityId = "pale" | "medium" | "deep";
+
+export type Tone = {
+  id: string;
+  label: string;
+  shortLabel: string;
+  observation: string;
+  memory: string;
+  evolution: string;
+  status: "didactic";
+  l: number;
+  c: number;
+  h: number;
+};
+
+export type Family = {
+  id: FamilyId;
+  label: string;
+  section: string;
+  descriptor: string;
+  introduction: string;
+  tones: Tone[];
+};
+
+export type IntensityOption = {
+  id: IntensityId;
+  label: string;
+  technical: string;
+  lightnessDelta: number;
+  chromaScale: number;
+};
+
+export const datasetVersion = source.datasetVersion;
+
+export const intensityOptions =
+  source.intensityOptions as IntensityOption[];
+
+export const families = source.families.map((family) => ({
+  ...family,
+  id: family.id as FamilyId,
+  tones: family.tones.map((tone) => ({
+    id: tone.id,
+    label: tone.label,
+    shortLabel: tone.shortLabel,
+    observation: tone.observation,
+    memory: tone.memory,
+    evolution: tone.evolution,
+    status: tone.status as "didactic",
+    l: tone.displayModel.l,
+    c: tone.displayModel.c,
+    h: tone.displayModel.h,
+  })),
+})) satisfies Family[];
+
+export default source;
