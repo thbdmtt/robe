@@ -38,6 +38,9 @@ jobs:
       - name: Vérifier les données
         run: npm run test:data
 
+      - name: Vérifier le moteur colorimétrique
+        run: npm run test:chromatic
+
       - name: Vérifier le code
         run: npm run lint
 

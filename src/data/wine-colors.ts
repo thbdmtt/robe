@@ -34,6 +34,26 @@ export type IntensityOption = {
 };
 
 export const datasetVersion = source.datasetVersion;
+export const schemaVersion = source.schemaVersion;
+export const targetProtocol = source.methodology.targetProtocol;
+export const methodologySources = source.methodology.sources;
+export const librarySummary = {
+  total: source.families.reduce(
+    (count, family) => count + family.tones.length,
+    0,
+  ),
+  didactic: source.families.reduce(
+    (count, family) =>
+      count +
+      family.tones.filter((tone) => tone.status === "didactic").length,
+    0,
+  ),
+  measured: source.families.reduce(
+    (count, family) =>
+      count + family.tones.filter((tone) => tone.status === "measured").length,
+    0,
+  ),
+};
 
 export const intensityOptions =
   source.intensityOptions as IntensityOption[];

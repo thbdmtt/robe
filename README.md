@@ -14,7 +14,7 @@ canonique et L’Œil en consomme une version publiée et immuable.
 
 ## État du projet
 
-La version `0.1` est une PWA fonctionnelle et installable. Elle propose :
+La version `0.1.1` est une PWA fonctionnelle et installable. Elle propose :
 
 - les vins blancs ;
 - les vins rosés ;
@@ -67,10 +67,15 @@ La source utilisée par l’interface se trouve dans
 séparément les versions du schéma et du jeu de données, le statut, la méthode
 d’obtention et la provenance de chaque teinte.
 
-La version `0.1.0` contient vingt constructions didactiques en OKLCH. Le script
+La version `0.1.1` contient vingt constructions didactiques en OKLCH. Le script
 [`scripts/validate-color-data.mjs`](./scripts/validate-color-data.mjs) empêche
 notamment de publier une teinte sans statut ou en la présentant par erreur
 comme une mesure.
+
+Le schéma `1.1.0` formalise aussi les futures mesures OIV : 81 valeurs de
+transmittance, trajet optique, instrument, préparation de l’échantillon et Lab
+D65/10°. Le moteur indépendant de l’interface normalise les spectres, convertit
+XYZ/Lab et calcule CIEDE2000.
 
 ## Principes
 
@@ -89,6 +94,8 @@ comme une mesure.
 - [DESIGN.md](./DESIGN.md) — système visuel et comportement plein écran ;
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — architecture technique projetée ;
 - [COLORIMETRY.md](./COLORIMETRY.md) — contrat de précision chromatique ;
+- [MEASUREMENT_PROTOCOL.md](./MEASUREMENT_PROTOCOL.md) — protocole d’acquisition
+  et conditions du statut mesuré ;
 - [DATA_MODEL.md](./DATA_MODEL.md) — structure et versionnement des données ;
 - [DECISIONS.md](./DECISIONS.md) — décisions structurantes du projet.
 

@@ -13,6 +13,9 @@ import {
   datasetVersion,
   families as canonicalFamilies,
   intensityOptions as canonicalIntensityOptions,
+  librarySummary,
+  methodologySources,
+  targetProtocol,
 } from "@/src/data/wine-colors";
 
 type FamilyId = "white" | "rose" | "red" | "maceration";
@@ -703,12 +706,30 @@ export function RobeApp() {
 
             {panel === "method" && (
               <>
-                <p className="panel-kicker">Contrat de précision</p>
+                <p className="panel-kicker">Contrat scientifique</p>
                 <h2 id="panel-title">Regarder juste</h2>
                 <p className="panel-lead">
                   L’atlas sépare la teinte, l’intensité et l’évolution afin de ne
                   pas transformer une impression globale en vocabulaire imprécis.
                 </p>
+
+                <dl className="method-summary">
+                  <div>
+                    <dt>Bibliothèque</dt>
+                    <dd>{librarySummary.total}</dd>
+                    <small>repères</small>
+                  </div>
+                  <div>
+                    <dt>Didactiques</dt>
+                    <dd>{librarySummary.didactic}</dd>
+                    <small>déclarés</small>
+                  </div>
+                  <div>
+                    <dt>Mesurés</dt>
+                    <dd>{librarySummary.measured}</dd>
+                    <small>à ce jour</small>
+                  </div>
+                </dl>
 
                 <ol className="method-list">
                   <li>
@@ -753,13 +774,57 @@ export function RobeApp() {
                   </li>
                 </ol>
 
+                <section className="protocol-card">
+                  <span>Cible instrumentale</span>
+                  <strong>
+                    {targetProtocol.reference} · {targetProtocol.methodType}
+                  </strong>
+                  <dl>
+                    <div>
+                      <dt>Spectre</dt>
+                      <dd>
+                        {targetProtocol.spectralRangeNm.start}–
+                        {targetProtocol.spectralRangeNm.end} nm · pas{" "}
+                        {targetProtocol.spectralRangeNm.step} nm ·{" "}
+                        {targetProtocol.spectralRangeNm.sampleCount} mesures
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Observation</dt>
+                      <dd>
+                        Illuminant {targetProtocol.illuminant} · observateur{" "}
+                        {targetProtocol.observerDeg}°
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Normalisation</dt>
+                      <dd>
+                        Trajet optique{" "}
+                        {targetProtocol.normalizedPathLengthMm} mm · différences{" "}
+                        {targetProtocol.differenceFormula}
+                      </dd>
+                    </div>
+                  </dl>
+                  <a
+                    href={
+                      methodologySources.find(
+                        (source) => source.id === targetProtocol.sourceRef,
+                      )?.url ?? undefined
+                    }
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Consulter la méthode OIV <span aria-hidden="true">↗</span>
+                  </a>
+                </section>
+
                 <section className="status-note">
-                  <span>Bibliothèque v0.1</span>
+                  <span>Bibliothèque v{datasetVersion}</span>
                   <p>
-                    Ces repères écran sont ordonnés dans un espace perceptuel et
-                    clairement marqués comme didactiques. La bibliothèque
-                    instrumentale intégrera ensuite des mesures documentées selon
-                    la méthode OIV.
+                    Les coordonnées visibles restent des constructions
+                    didactiques. Le schéma accepte désormais des spectres
+                    instrumentaux documentés, mais aucune valeur ne changera de
+                    statut sans mesure et provenance complètes.
                   </p>
                 </section>
               </>

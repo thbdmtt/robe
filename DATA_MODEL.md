@@ -15,18 +15,27 @@ Cette séparation évite de confondre « rubis » avec une couleur unique.
 
 ```text
 src/data/
+├── wine-colors.schema.json      schéma JSON 2020-12 bloquant
 ├── wine-colors.json             source canonique éditable
 ├── wine-colors.ts               types et adaptation pour l’interface
 └── CHANGELOG.md                 changements sémantiques et chromatiques
+
+src/chromatic/
+├── colorimetry.ts               normalisation, XYZ/Lab/LCh et CIEDE2000
+└── index.ts                     API publique du moteur
 
 scripts/
 └── validate-color-data.mjs      contrôle bloquant avant publication
 ```
 
-La version `0.1.0` est volontairement plus simple que le modèle scientifique
+La version `0.1.1` est volontairement plus simple que le modèle scientifique
 cible ci-dessous. Chaque teinte possède néanmoins un statut `didactic`, une
 mesure explicitement nulle et une provenance. L’interface importe cette source
 au lieu de redéfinir ses couleurs.
+
+Le schéma accepte déjà la forme complète d’une mesure future. Le validateur
+résout les références de provenance et impose 81 valeurs spectrales lorsqu’un
+objet de mesure est présent.
 
 ## Enveloppe actuelle
 
@@ -40,6 +49,19 @@ type WineColorDataset = {
     kind: "screen-reference";
     displaySpace: "OKLCH";
     measurementReference: null;
+    targetProtocol: {
+      reference: "OIV-MA-AS2-11";
+      spectralRangeNm: {
+        start: 380;
+        end: 780;
+        step: 5;
+        sampleCount: 81;
+      };
+      illuminant: "D65";
+      observerDeg: 10;
+      normalizedPathLengthMm: 10;
+      differenceFormula: "CIEDE2000";
+    };
   };
   intensityOptions: IntensityOption[];
   families: Family[];

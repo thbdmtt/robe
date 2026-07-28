@@ -976,6 +976,93 @@ button:focus-visible {
   grid-template-columns: 52px 1fr;
 }
 
+.method-summary {
+  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 30px 0 0;
+}
+
+.method-summary div {
+  padding: 17px 13px 16px;
+}
+
+.method-summary div + div {
+  border-left: 1px solid var(--line);
+}
+
+.method-summary dt,
+.method-summary small,
+.protocol-card > span,
+.protocol-card dt {
+  color: var(--faint);
+  display: block;
+  font-family: var(--font-data);
+  font-size: 7px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.method-summary dd {
+  color: var(--paper);
+  font-family: var(--font-editorial);
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1;
+  margin: 9px 0 5px;
+}
+
+.method-summary small {
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+.protocol-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  margin-top: 30px;
+  padding: 20px;
+}
+
+.protocol-card > span {
+  color: var(--sage);
+}
+
+.protocol-card > strong {
+  display: block;
+  font-family: var(--font-editorial);
+  font-size: 19px;
+  font-weight: 400;
+  margin-top: 8px;
+}
+
+.protocol-card dl {
+  margin: 20px 0 0;
+}
+
+.protocol-card dl div {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.protocol-card dd {
+  color: var(--paper-soft);
+  font-size: 11px;
+  line-height: 1.55;
+  margin: 5px 0 0;
+}
+
+.protocol-card a {
+  color: var(--sage);
+  display: inline-block;
+  font-size: 11px;
+  margin-top: 8px;
+  text-underline-offset: 4px;
+}
+
 @media (max-width: 1120px) {
   .topbar {
     grid-template-columns: minmax(180px, 0.65fr) minmax(420px, 1.7fr) auto;
@@ -1241,4 +1328,3 @@ button:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
-

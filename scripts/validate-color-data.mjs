@@ -1,14 +1,48 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import Ajv2020 from "ajv/dist/2020.js";
 
 const sourceUrl = new URL("../src/data/wine-colors.json", import.meta.url);
-const dataset = JSON.parse(await readFile(sourceUrl, "utf8"));
+const schemaUrl = new URL(
+  "../src/data/wine-colors.schema.json",
+  import.meta.url,
+);
+const [dataset, schema] = await Promise.all(
+  [sourceUrl, schemaUrl].map(async (url) =>
+    JSON.parse(await readFile(url, "utf8")),
+  ),
+);
+
+const ajv = new Ajv2020({ allErrors: true, strict: true });
+const validate = ajv.compile(schema);
+const schemaValid = validate(dataset);
+
+assert(
+  schemaValid,
+  `Le jeu chromatique ne respecte pas son schéma :\n${ajv.errorsText(
+    validate.errors,
+    { separator: "\n" },
+  )}`,
+);
 
 assert.match(dataset.schemaVersion, /^\d+\.\d+\.\d+$/);
 assert.match(dataset.datasetVersion, /^\d+\.\d+\.\d+$/);
 assert.equal(dataset.status, "didactic");
 assert.equal(dataset.methodology.displaySpace, "OKLCH");
 assert.equal(dataset.methodology.measurementReference, null);
+assert.deepEqual(dataset.methodology.targetProtocol.spectralRangeNm, {
+  start: 380,
+  end: 780,
+  step: 5,
+  sampleCount: 81,
+});
+assert.equal(dataset.methodology.targetProtocol.illuminant, "D65");
+assert.equal(dataset.methodology.targetProtocol.observerDeg, 10);
+assert.equal(dataset.methodology.targetProtocol.normalizedPathLengthMm, 10);
+assert.equal(
+  dataset.methodology.targetProtocol.differenceFormula,
+  "CIEDE2000",
+);
 
 assert.deepEqual(
   dataset.intensityOptions.map(({ id }) => id),
@@ -21,6 +55,17 @@ assert.deepEqual(
 );
 
 const identifiers = new Set();
+const sourceIds = new Set();
+
+for (const source of dataset.methodology.sources) {
+  assert(!sourceIds.has(source.id), `source dupliquée : ${source.id}`);
+  sourceIds.add(source.id);
+}
+
+assert(
+  sourceIds.has(dataset.methodology.targetProtocol.sourceRef),
+  "la source du protocole OIV doit être résolue",
+);
 
 for (const family of dataset.families) {
   assert.equal(family.tones.length, 5, `${family.id}: cinq teintes attendues`);
@@ -52,10 +97,16 @@ for (const family of dataset.families) {
       `${tone.id}: angle de teinte OKLCH invalide`,
     );
     assert.equal(tone.provenance.datasetVersion, dataset.datasetVersion);
+    for (const sourceRef of tone.provenance.sourceRefs) {
+      assert(
+        sourceIds.has(sourceRef),
+        `${tone.id}: source de provenance inconnue (${sourceRef})`,
+      );
+    }
   }
 }
 
 assert.equal(identifiers.size, 20);
 console.log(
-  `Jeu chromatique v${dataset.datasetVersion} valide : ${identifiers.size} teintes didactiques.`,
+  `Jeu chromatique v${dataset.datasetVersion} conforme au schéma ${dataset.schemaVersion} : ${identifiers.size} teintes didactiques.`,
 );

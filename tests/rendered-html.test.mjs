@@ -39,6 +39,7 @@ test("server-renders the Robe chromatic atlas", async () => {
   assert.match(html, /Rouges/);
   assert.match(html, /Macération/);
   assert.match(html, /manifest\.webmanifest/);
+  assert.match(html, /og\.png/);
   assert.doesNotMatch(html, /codex-preview|Building your site/i);
 });
 
@@ -62,4 +63,3 @@ test("ships product metadata and removes the disposable preview", async () => {
 
   await assert.rejects(access(new URL("../app/_sites-preview", templateRoot)));
 });
-

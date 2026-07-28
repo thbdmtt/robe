@@ -26,6 +26,9 @@ caractéristiques chromatiques selon CIELAB :
 - coordonnées `L*`, `a*`, `b*` ;
 - grandeurs dérivées `C*` et angle de teinte `h°`.
 
+Le blanc de référence défini par la méthode pour D65 et l’observateur 10° est
+`Xn = 94,825`, `Yn = 100`, `Zn = 107,381`.
+
 Les mesures peuvent employer une cuve plus courte pour les vins très intenses,
 notamment les rouges, mais leur transmittance doit être normalisée avant
 comparaison.
@@ -101,6 +104,12 @@ Les coordonnées OIV ne doivent pas être transmises naïvement à la fonction C
 `lab()`. Le Lab CSS est défini relativement à D50 et sa conversion doit être
 traitée explicitement.
 
+De plus, les valeurs OIV sont calculées pour l’observateur 10°, alors que les
+matrices RGB d’affichage reposent usuellement sur l’observateur 2°. Pour les
+références mesurées, Robe repartira donc du spectre complet pour calculer la
+cible d’affichage ; une simple triplette Lab OIV ne suffit pas à garantir ce
+passage.
+
 Les valeurs CSS d’affichage sont des produits générés. Elles ne constituent
 jamais la source de vérité.
 
@@ -162,14 +171,22 @@ fausse précision sans cible de calibration placée dans l’image.
 
 ## Validation
 
-Le protocole de validation comportera :
+Sont désormais automatisés :
 
-1. tests numériques sur des valeurs de référence ;
-2. comparaison P3 et sRGB ;
+- conformité au schéma JSON ;
+- intégrité des 81 valeurs d’un spectre OIV ;
+- normalisation du trajet optique à 10 mm ;
+- conversions XYZ/Lab/LCh ;
+- CIEDE2000 vérifié sur les 34 couples de Sharma, Wu et Dalal.
+
+Restent à mettre en place :
+
+1. calcul spectral séparé pour la cible d’affichage 2° ;
+2. conversion Display P3 et sRGB ;
 3. mesure des erreurs de gamut ;
 4. vérification sur les appareils cibles ;
 5. revue par professionnels ;
-6. à terme, constitution d’une bibliothèque de spectres mesurés.
+6. constitution de la bibliothèque de spectres mesurés.
 
 ## Références
 
@@ -177,4 +194,3 @@ Le protocole de validation comportera :
 - OIV, [Recueil des méthodes internationales d’analyse des vins et des moûts](https://www.oiv.int/standards/compendium-of-international-methods-of-wine-and-must-analysis)
 - ISO/CIE, [11664-6:2022 — Formule de différence de couleur CIEDE2000](https://www.iso.org/fr/standard/82662.html)
 - W3C, [CSS Color Module Level 4](https://www.w3.org/TR/css-color-4/)
-

@@ -15,6 +15,10 @@ const [html, manifest, serviceWorker] = await Promise.all([
 
 assert.match(html, /<html lang="fr">/);
 assert.match(html, /Robe — Atlas chromatique du vin/);
+assert.match(
+  html,
+  /<meta property="og:image" content="https:\/\/thbdmtt\.github\.io\/robe\/og\.png"/,
+);
 assert(
   html.includes(`${normalizedBase}manifest.webmanifest`),
   `le manifeste doit utiliser la base ${normalizedBase}`,
@@ -34,6 +38,7 @@ await Promise.all([
   access(new URL("icon-192.png", output)),
   access(new URL("icon-512.png", output)),
   access(new URL("maskable-icon-512.png", output)),
+  access(new URL("og.png", output)),
 ]);
 
 console.log(`Construction Pages valide pour ${normalizedBase}.`);

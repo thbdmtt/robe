@@ -32,6 +32,7 @@ racine.
 robe/
 ├── app/                         interface et styles
 ├── github-pages/                point d’entrée statique GitHub Pages
+├── src/chromatic/               moteur XYZ/Lab/LCh, spectres et CIEDE2000
 ├── src/data/                    source chromatique canonique et historique
 ├── public/                      manifeste, icônes et ressources statiques
 ├── scripts/                     validations des données et de l’export
@@ -39,8 +40,9 @@ robe/
 └── .github/workflows/           publication Pages
 ```
 
-Les modules de conversion colorimétrique, de gamut et de différence de couleur
-décrits plus bas restent la prochaine couche scientifique à implémenter.
+La normalisation spectrale, les conversions XYZ/Lab/LCh et CIEDE2000 sont
+implémentés sans dépendance à React. La génération des rendus Display P3/sRGB et
+le gamut mapping restent la prochaine couche scientifique.
 
 ## Flux de données chromatiques
 

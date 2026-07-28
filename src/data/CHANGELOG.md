@@ -1,5 +1,14 @@
 # Journal du jeu chromatique
 
+## 0.1.1 — 2026-07-28
+
+- ajout du schéma JSON `1.1.0`, prêt à recevoir des mesures spectrales ;
+- formalisation de la cible OIV-MA-AS2-11, type I, révision R2009 ;
+- ajout des sources OIV, W3C et Sharma dans les métadonnées ;
+- ajout d’une provenance résolue pour les vingt teintes ;
+- aucune coordonnée d’affichage modifiée ;
+- les vingt teintes conservent le statut `didactic`.
+
 ## 0.1.0 — 2026-07-28
 
 - première bibliothèque canonique de Robe ;

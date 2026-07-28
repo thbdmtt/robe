@@ -1,13 +1,64 @@
 {
-  "schemaVersion": "1.0.0",
-  "datasetVersion": "0.1.0",
+  "schemaVersion": "1.1.0",
+  "datasetVersion": "0.1.1",
   "releasedAt": "2026-07-28",
   "status": "didactic",
   "methodology": {
     "kind": "screen-reference",
     "description": "Continuum pédagogique construit pour l’affichage à l’écran. Ces valeurs ne sont pas des mesures instrumentales OIV.",
     "displaySpace": "OKLCH",
-    "measurementReference": null
+    "measurementReference": null,
+    "targetProtocol": {
+      "reference": "OIV-MA-AS2-11",
+      "revision": "R2009",
+      "methodType": "Type I",
+      "spectralRangeNm": {
+        "start": 380,
+        "end": 780,
+        "step": 5,
+        "sampleCount": 81
+      },
+      "illuminant": "D65",
+      "observerDeg": 10,
+      "normalizedPathLengthMm": 10,
+      "whiteReference": "distilled-water",
+      "differenceFormula": "CIEDE2000",
+      "sourceRef": "oiv-ma-as2-11"
+    },
+    "sources": [
+      {
+        "id": "robe-internal-v0-1",
+        "kind": "internal",
+        "title": "Construction didactique initiale de Robe",
+        "publisher": "Robe",
+        "url": null,
+        "accessedAt": "2026-07-28"
+      },
+      {
+        "id": "oiv-ma-as2-11",
+        "kind": "standard",
+        "title": "Détermination des caractéristiques chromatiques selon CIELab",
+        "publisher": "Organisation internationale de la vigne et du vin",
+        "url": "https://www.oiv.int/public/medias/2327/oiv-ma-as2-11.pdf",
+        "accessedAt": "2026-07-28"
+      },
+      {
+        "id": "w3c-css-color-4",
+        "kind": "specification",
+        "title": "CSS Color Module Level 4",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/TR/css-color-4/",
+        "accessedAt": "2026-07-28"
+      },
+      {
+        "id": "sharma-ciede2000-2005",
+        "kind": "research",
+        "title": "The CIEDE2000 Color-Difference Formula: Implementation Notes, Supplementary Test Data, and Mathematical Observations",
+        "publisher": "Color Research & Application",
+        "url": "https://hajim.rochester.edu/ece/sites/gsharma/ciede2000/",
+        "accessedAt": "2026-07-28"
+      }
+    ]
   },
   "intensityOptions": [
     {
@@ -52,7 +103,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         },
         {
@@ -67,7 +119,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         },
         {
@@ -82,7 +135,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         },
         {
@@ -97,7 +151,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         },
         {
@@ -112,7 +167,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         }
       ]
@@ -136,7 +192,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         },
         {
@@ -151,7 +208,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         },
         {
@@ -166,7 +224,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         },
         {
@@ -181,7 +240,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         },
         {
@@ -196,7 +256,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         }
       ]
@@ -220,7 +281,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         },
         {
@@ -235,7 +297,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         },
         {
@@ -250,7 +313,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         },
         {
@@ -265,7 +329,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         },
         {
@@ -280,7 +345,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         }
       ]
@@ -304,7 +370,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         },
         {
@@ -319,7 +386,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         },
         {
@@ -334,7 +402,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         },
         {
@@ -349,7 +418,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         },
         {
@@ -364,7 +434,8 @@
           "measurement": null,
           "provenance": {
             "method": "Construction didactique interne",
-            "datasetVersion": "0.1.0"
+            "datasetVersion": "0.1.1",
+            "sourceRefs": ["robe-internal-v0-1"]
           }
         }
       ]
