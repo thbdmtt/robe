@@ -1,0 +1,2114 @@
+{
+  "artifactFormat": "robe-training-artifact",
+  "artifactVersion": "1.0.0",
+  "dataset": {
+    "schemaVersion": "1.3.0",
+    "datasetVersion": "0.1.2",
+    "releasedAt": "2026-07-28",
+    "status": "didactic",
+    "methodology": {
+      "kind": "screen-reference",
+      "description": "Continuum pédagogique construit pour l’affichage à l’écran. Ces valeurs ne sont pas des mesures instrumentales OIV.",
+      "displaySpace": "OKLCH",
+      "measurementReference": null,
+      "targetProtocol": {
+        "reference": "OIV-MA-AS2-11",
+        "revision": "R2009",
+        "methodType": "Type I",
+        "spectralRangeNm": {
+          "start": 380,
+          "end": 780,
+          "step": 5,
+          "sampleCount": 81
+        },
+        "illuminant": "D65",
+        "observerDeg": 10,
+        "normalizedPathLengthMm": 10,
+        "whiteReference": "distilled-water",
+        "differenceFormula": "CIEDE2000",
+        "sourceRef": "oiv-ma-as2-11"
+      },
+      "sources": [
+        {
+          "id": "robe-internal-v0-1",
+          "kind": "internal",
+          "title": "Construction didactique initiale de Robe",
+          "publisher": "Robe",
+          "url": null,
+          "accessedAt": "2026-07-28"
+        },
+        {
+          "id": "oiv-ma-as2-11",
+          "kind": "standard",
+          "title": "Détermination des caractéristiques chromatiques selon CIELab",
+          "publisher": "Organisation internationale de la vigne et du vin",
+          "url": "https://www.oiv.int/public/medias/2327/oiv-ma-as2-11.pdf",
+          "accessedAt": "2026-07-28"
+        },
+        {
+          "id": "w3c-css-color-4",
+          "kind": "specification",
+          "title": "CSS Color Module Level 4",
+          "publisher": "W3C",
+          "url": "https://www.w3.org/TR/css-color-4/",
+          "accessedAt": "2026-07-28"
+        },
+        {
+          "id": "sharma-ciede2000-2005",
+          "kind": "research",
+          "title": "The CIEDE2000 Color-Difference Formula: Implementation Notes, Supplementary Test Data, and Mathematical Observations",
+          "publisher": "Color Research & Application",
+          "url": "https://hajim.rochester.edu/ece/sites/gsharma/ciede2000/",
+          "accessedAt": "2026-07-28"
+        }
+      ]
+    },
+    "intensityOptions": [
+      {
+        "id": "pale",
+        "label": "Pâle",
+        "technical": "Faible profondeur",
+        "lightnessDelta": 0.085,
+        "chromaScale": 0.62
+      },
+      {
+        "id": "medium",
+        "label": "Moyenne",
+        "technical": "Profondeur médiane",
+        "lightnessDelta": 0,
+        "chromaScale": 1
+      },
+      {
+        "id": "deep",
+        "label": "Profonde",
+        "technical": "Forte profondeur",
+        "lightnessDelta": -0.085,
+        "chromaScale": 1.13
+      }
+    ],
+    "families": [
+      {
+        "id": "white",
+        "label": "Blancs",
+        "section": "01",
+        "descriptor": "De la fraîcheur végétale à l’ambre",
+        "introduction": "Chez les blancs, l’œil suit surtout la montée du jaune, puis de l’or et des tonalités ambrées.",
+        "tones": [
+          {
+            "id": "yellow-green",
+            "label": "Jaune-vert",
+            "shortLabel": "Vert",
+            "observation": "Un jaune très clair traversé d’une nuance verte, fréquent dans les robes les plus jeunes.",
+            "memory": "La lumière d’une peau de citron vert.",
+            "evolution": "Jeune",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.87,
+              "c": 0.075,
+              "h": 112
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          },
+          {
+            "id": "lemon",
+            "label": "Jaune citron",
+            "shortLabel": "Citron",
+            "observation": "Le jaune devient plus lisible sans perdre sa fraîcheur ni basculer vers le doré.",
+            "memory": "La chair pâle d’un citron fraîchement coupé.",
+            "evolution": "Jeune",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.84,
+              "c": 0.09,
+              "h": 98
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          },
+          {
+            "id": "gold",
+            "label": "Or",
+            "shortLabel": "Or",
+            "observation": "Une robe plus chaude et lumineuse, où le jaune gagne en densité et en profondeur.",
+            "memory": "Un métal doré éclairé par une lumière douce.",
+            "evolution": "En évolution",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.76,
+              "c": 0.115,
+              "h": 82
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          },
+          {
+            "id": "amber",
+            "label": "Ambré",
+            "shortLabel": "Ambré",
+            "observation": "Le jaune se rapproche de l’orange avec une sensation de matière plus profonde.",
+            "memory": "La transparence chaude d’une résine d’ambre.",
+            "evolution": "Évolué",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.65,
+              "c": 0.125,
+              "h": 67
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          },
+          {
+            "id": "brown-white",
+            "label": "Brun",
+            "shortLabel": "Brun",
+            "observation": "La luminosité baisse et la robe prend une dominante brune nettement évoluée.",
+            "memory": "Un caramel brun vu en transparence.",
+            "evolution": "Très évolué",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.5,
+              "c": 0.075,
+              "h": 58
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "rose",
+        "label": "Rosés",
+        "section": "02",
+        "descriptor": "Du pétale au rose orangé",
+        "introduction": "Les rosés s’organisent entre la fraîcheur du rose, la douceur du saumon et les nuances orangées.",
+        "tones": [
+          {
+            "id": "petal",
+            "label": "Pétale",
+            "shortLabel": "Pétale",
+            "observation": "Un rose presque transparent, à peine posé sur une base claire et lumineuse.",
+            "memory": "L’envers d’un pétale de rose pâle.",
+            "evolution": "Jeune",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.83,
+              "c": 0.055,
+              "h": 8
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          },
+          {
+            "id": "pink",
+            "label": "Rose",
+            "shortLabel": "Rose",
+            "observation": "Une teinte franchement rosée, fraîche et nette, sans dominante orangée.",
+            "memory": "Un pétale rose éclairé à contre-jour.",
+            "evolution": "Jeune",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.75,
+              "c": 0.105,
+              "h": 14
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          },
+          {
+            "id": "salmon",
+            "label": "Saumon",
+            "shortLabel": "Saumon",
+            "observation": "Le rose s’adoucit d’une composante orangée, sans devenir franchement cuivré.",
+            "memory": "Une chair de saumon très claire.",
+            "evolution": "Jeune à évolué",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.73,
+              "c": 0.105,
+              "h": 34
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          },
+          {
+            "id": "pink-orange",
+            "label": "Rose orangé",
+            "shortLabel": "Orangé",
+            "observation": "La composante orange domine désormais le rose et réchauffe nettement la robe.",
+            "memory": "La lumière d’un coucher de soleil filtrée par du rose.",
+            "evolution": "En évolution",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.66,
+              "c": 0.125,
+              "h": 45
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          },
+          {
+            "id": "onion-skin",
+            "label": "Pelure d’oignon",
+            "shortLabel": "Pelure",
+            "observation": "Une nuance cuivrée, douce et légèrement brune, à la frontière du rose et de l’ambre.",
+            "memory": "La peau sèche et brillante d’un oignon rosé.",
+            "evolution": "Évolué",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.6,
+              "c": 0.095,
+              "h": 54
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "red",
+        "label": "Rouges",
+        "section": "03",
+        "descriptor": "Du violacé au tuilé",
+        "introduction": "Chez les rouges, observez le déplacement progressif du bleu vers l’orange, surtout dans la frange.",
+        "tones": [
+          {
+            "id": "purple",
+            "label": "Violacé",
+            "shortLabel": "Violacé",
+            "observation": "Un rouge froid où la composante bleue reste évidente, particulièrement sur la frange.",
+            "memory": "Le reflet violet d’une mûre très mûre.",
+            "evolution": "Très jeune",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.43,
+              "c": 0.165,
+              "h": 344
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          },
+          {
+            "id": "ruby",
+            "label": "Rubis",
+            "shortLabel": "Rubis",
+            "observation": "Un rouge vif et équilibré, moins bleuté que le violacé et encore sans nuance orangée.",
+            "memory": "Une pierre de rubis traversée par la lumière.",
+            "evolution": "Jeune",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.47,
+              "c": 0.175,
+              "h": 18
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          },
+          {
+            "id": "garnet",
+            "label": "Grenat",
+            "shortLabel": "Grenat",
+            "observation": "Le rouge devient plus chaud et contenu ; la frange commence à perdre son éclat bleuté.",
+            "memory": "Une pierre de grenat sombre, plus chaude que le rubis.",
+            "evolution": "En évolution",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.43,
+              "c": 0.145,
+              "h": 29
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          },
+          {
+            "id": "tawny",
+            "label": "Tuilé",
+            "shortLabel": "Tuilé",
+            "observation": "Une dominante orange-brun se lit sur la frange tandis que le cœur conserve encore du rouge.",
+            "memory": "La chaleur mate d’une tuile ancienne après la pluie.",
+            "evolution": "Évolué",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.48,
+              "c": 0.12,
+              "h": 44
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          },
+          {
+            "id": "brown-red",
+            "label": "Brun",
+            "shortLabel": "Brun",
+            "observation": "Le rouge s’efface au profit du brun, avec une baisse nette de chroma et de luminosité.",
+            "memory": "Un bois sombre poli par le temps.",
+            "evolution": "Très évolué",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.39,
+              "c": 0.07,
+              "h": 48
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "maceration",
+        "label": "Macération",
+        "section": "04",
+        "descriptor": "De l’or profond au cuivré",
+        "introduction": "Les vins de macération prolongent le registre des blancs vers l’orange, le cuivre et l’ambre brun.",
+        "tones": [
+          {
+            "id": "deep-gold",
+            "label": "Or profond",
+            "shortLabel": "Or",
+            "observation": "Un or dense et soutenu, plus intense qu’un blanc doré mais encore sans orange dominant.",
+            "memory": "Un miel clair tenu face à la lumière.",
+            "evolution": "Variable",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.74,
+              "c": 0.125,
+              "h": 82
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          },
+          {
+            "id": "apricot",
+            "label": "Abricot",
+            "shortLabel": "Abricot",
+            "observation": "Une nuance douce entre le jaune et l’orange, encore claire et légèrement rosée.",
+            "memory": "La chair lumineuse d’un abricot mûr.",
+            "evolution": "Variable",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.71,
+              "c": 0.12,
+              "h": 66
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          },
+          {
+            "id": "orange",
+            "label": "Orange",
+            "shortLabel": "Orange",
+            "observation": "La composante orange est franche, sans la profondeur métallique du cuivre.",
+            "memory": "Une écorce d’orange éclairée en transparence.",
+            "evolution": "Variable",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.64,
+              "c": 0.145,
+              "h": 53
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          },
+          {
+            "id": "copper",
+            "label": "Cuivré",
+            "shortLabel": "Cuivré",
+            "observation": "Une tonalité orange-rouge plus sombre, évoquant un métal chaud et patiné.",
+            "memory": "Une feuille de cuivre sous une lumière diffuse.",
+            "evolution": "Variable",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.56,
+              "c": 0.13,
+              "h": 43
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          },
+          {
+            "id": "brown-amber",
+            "label": "Ambre brun",
+            "shortLabel": "Ambre",
+            "observation": "L’orange se densifie et se rapproche du brun tout en conservant une transparence chaude.",
+            "memory": "Une résine ancienne, sombre au cœur et claire sur le bord.",
+            "evolution": "Variable",
+            "status": "didactic",
+            "displayModel": {
+              "space": "oklch",
+              "l": 0.46,
+              "c": 0.09,
+              "h": 55
+            },
+            "glassModel": null,
+            "measurement": null,
+            "provenance": {
+              "method": "Construction didactique interne",
+              "datasetVersion": "0.1.2",
+              "sourceRefs": [
+                "robe-internal-v0-1"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "stimulusCatalog": {
+    "derivation": "tone-display-model-plus-governed-intensity-v1",
+    "count": 60,
+    "stimuli": [
+      {
+        "id": "yellow-green--pale",
+        "familyId": "white",
+        "toneId": "yellow-green",
+        "toneLabel": "Jaune-vert",
+        "toneShortLabel": "Vert",
+        "toneOrder": 0,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.955,
+          "c": 0.0465,
+          "h": 112
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "yellow-green--medium",
+        "familyId": "white",
+        "toneId": "yellow-green",
+        "toneLabel": "Jaune-vert",
+        "toneShortLabel": "Vert",
+        "toneOrder": 0,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.87,
+          "c": 0.075,
+          "h": 112
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "yellow-green--deep",
+        "familyId": "white",
+        "toneId": "yellow-green",
+        "toneLabel": "Jaune-vert",
+        "toneShortLabel": "Vert",
+        "toneOrder": 0,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.785,
+          "c": 0.08474999999999999,
+          "h": 112
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "lemon--pale",
+        "familyId": "white",
+        "toneId": "lemon",
+        "toneLabel": "Jaune citron",
+        "toneShortLabel": "Citron",
+        "toneOrder": 1,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.9249999999999999,
+          "c": 0.055799999999999995,
+          "h": 98
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "lemon--medium",
+        "familyId": "white",
+        "toneId": "lemon",
+        "toneLabel": "Jaune citron",
+        "toneShortLabel": "Citron",
+        "toneOrder": 1,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.84,
+          "c": 0.09,
+          "h": 98
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "lemon--deep",
+        "familyId": "white",
+        "toneId": "lemon",
+        "toneLabel": "Jaune citron",
+        "toneShortLabel": "Citron",
+        "toneOrder": 1,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.755,
+          "c": 0.10169999999999998,
+          "h": 98
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "gold--pale",
+        "familyId": "white",
+        "toneId": "gold",
+        "toneLabel": "Or",
+        "toneShortLabel": "Or",
+        "toneOrder": 2,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.845,
+          "c": 0.0713,
+          "h": 82
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "gold--medium",
+        "familyId": "white",
+        "toneId": "gold",
+        "toneLabel": "Or",
+        "toneShortLabel": "Or",
+        "toneOrder": 2,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.76,
+          "c": 0.115,
+          "h": 82
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "gold--deep",
+        "familyId": "white",
+        "toneId": "gold",
+        "toneLabel": "Or",
+        "toneShortLabel": "Or",
+        "toneOrder": 2,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.675,
+          "c": 0.12994999999999998,
+          "h": 82
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "amber--pale",
+        "familyId": "white",
+        "toneId": "amber",
+        "toneLabel": "Ambré",
+        "toneShortLabel": "Ambré",
+        "toneOrder": 3,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.735,
+          "c": 0.0775,
+          "h": 67
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "amber--medium",
+        "familyId": "white",
+        "toneId": "amber",
+        "toneLabel": "Ambré",
+        "toneShortLabel": "Ambré",
+        "toneOrder": 3,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.65,
+          "c": 0.125,
+          "h": 67
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "amber--deep",
+        "familyId": "white",
+        "toneId": "amber",
+        "toneLabel": "Ambré",
+        "toneShortLabel": "Ambré",
+        "toneOrder": 3,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.5650000000000001,
+          "c": 0.14125,
+          "h": 67
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "brown-white--pale",
+        "familyId": "white",
+        "toneId": "brown-white",
+        "toneLabel": "Brun",
+        "toneShortLabel": "Brun",
+        "toneOrder": 4,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.585,
+          "c": 0.0465,
+          "h": 58
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "brown-white--medium",
+        "familyId": "white",
+        "toneId": "brown-white",
+        "toneLabel": "Brun",
+        "toneShortLabel": "Brun",
+        "toneOrder": 4,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.5,
+          "c": 0.075,
+          "h": 58
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "brown-white--deep",
+        "familyId": "white",
+        "toneId": "brown-white",
+        "toneLabel": "Brun",
+        "toneShortLabel": "Brun",
+        "toneOrder": 4,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.415,
+          "c": 0.08474999999999999,
+          "h": 58
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "petal--pale",
+        "familyId": "rose",
+        "toneId": "petal",
+        "toneLabel": "Pétale",
+        "toneShortLabel": "Pétale",
+        "toneOrder": 0,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.9149999999999999,
+          "c": 0.0341,
+          "h": 8
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "petal--medium",
+        "familyId": "rose",
+        "toneId": "petal",
+        "toneLabel": "Pétale",
+        "toneShortLabel": "Pétale",
+        "toneOrder": 0,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.83,
+          "c": 0.055,
+          "h": 8
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "petal--deep",
+        "familyId": "rose",
+        "toneId": "petal",
+        "toneLabel": "Pétale",
+        "toneShortLabel": "Pétale",
+        "toneOrder": 0,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.745,
+          "c": 0.06215,
+          "h": 8
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "pink--pale",
+        "familyId": "rose",
+        "toneId": "pink",
+        "toneLabel": "Rose",
+        "toneShortLabel": "Rose",
+        "toneOrder": 1,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.835,
+          "c": 0.06509999999999999,
+          "h": 14
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "pink--medium",
+        "familyId": "rose",
+        "toneId": "pink",
+        "toneLabel": "Rose",
+        "toneShortLabel": "Rose",
+        "toneOrder": 1,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.75,
+          "c": 0.105,
+          "h": 14
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "pink--deep",
+        "familyId": "rose",
+        "toneId": "pink",
+        "toneLabel": "Rose",
+        "toneShortLabel": "Rose",
+        "toneOrder": 1,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.665,
+          "c": 0.11864999999999998,
+          "h": 14
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "salmon--pale",
+        "familyId": "rose",
+        "toneId": "salmon",
+        "toneLabel": "Saumon",
+        "toneShortLabel": "Saumon",
+        "toneOrder": 2,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.815,
+          "c": 0.06509999999999999,
+          "h": 34
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "salmon--medium",
+        "familyId": "rose",
+        "toneId": "salmon",
+        "toneLabel": "Saumon",
+        "toneShortLabel": "Saumon",
+        "toneOrder": 2,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.73,
+          "c": 0.105,
+          "h": 34
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "salmon--deep",
+        "familyId": "rose",
+        "toneId": "salmon",
+        "toneLabel": "Saumon",
+        "toneShortLabel": "Saumon",
+        "toneOrder": 2,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.645,
+          "c": 0.11864999999999998,
+          "h": 34
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "pink-orange--pale",
+        "familyId": "rose",
+        "toneId": "pink-orange",
+        "toneLabel": "Rose orangé",
+        "toneShortLabel": "Orangé",
+        "toneOrder": 3,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.745,
+          "c": 0.0775,
+          "h": 45
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "pink-orange--medium",
+        "familyId": "rose",
+        "toneId": "pink-orange",
+        "toneLabel": "Rose orangé",
+        "toneShortLabel": "Orangé",
+        "toneOrder": 3,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.66,
+          "c": 0.125,
+          "h": 45
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "pink-orange--deep",
+        "familyId": "rose",
+        "toneId": "pink-orange",
+        "toneLabel": "Rose orangé",
+        "toneShortLabel": "Orangé",
+        "toneOrder": 3,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.5750000000000001,
+          "c": 0.14125,
+          "h": 45
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "onion-skin--pale",
+        "familyId": "rose",
+        "toneId": "onion-skin",
+        "toneLabel": "Pelure d’oignon",
+        "toneShortLabel": "Pelure",
+        "toneOrder": 4,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.6849999999999999,
+          "c": 0.0589,
+          "h": 54
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "onion-skin--medium",
+        "familyId": "rose",
+        "toneId": "onion-skin",
+        "toneLabel": "Pelure d’oignon",
+        "toneShortLabel": "Pelure",
+        "toneOrder": 4,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.6,
+          "c": 0.095,
+          "h": 54
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "onion-skin--deep",
+        "familyId": "rose",
+        "toneId": "onion-skin",
+        "toneLabel": "Pelure d’oignon",
+        "toneShortLabel": "Pelure",
+        "toneOrder": 4,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.515,
+          "c": 0.10734999999999999,
+          "h": 54
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "purple--pale",
+        "familyId": "red",
+        "toneId": "purple",
+        "toneLabel": "Violacé",
+        "toneShortLabel": "Violacé",
+        "toneOrder": 0,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.515,
+          "c": 0.1023,
+          "h": 344
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "purple--medium",
+        "familyId": "red",
+        "toneId": "purple",
+        "toneLabel": "Violacé",
+        "toneShortLabel": "Violacé",
+        "toneOrder": 0,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.43,
+          "c": 0.165,
+          "h": 344
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "purple--deep",
+        "familyId": "red",
+        "toneId": "purple",
+        "toneLabel": "Violacé",
+        "toneShortLabel": "Violacé",
+        "toneOrder": 0,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.345,
+          "c": 0.18645,
+          "h": 344
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "ruby--pale",
+        "familyId": "red",
+        "toneId": "ruby",
+        "toneLabel": "Rubis",
+        "toneShortLabel": "Rubis",
+        "toneOrder": 1,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.5549999999999999,
+          "c": 0.1085,
+          "h": 18
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "ruby--medium",
+        "familyId": "red",
+        "toneId": "ruby",
+        "toneLabel": "Rubis",
+        "toneShortLabel": "Rubis",
+        "toneOrder": 1,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.47,
+          "c": 0.175,
+          "h": 18
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "ruby--deep",
+        "familyId": "red",
+        "toneId": "ruby",
+        "toneLabel": "Rubis",
+        "toneShortLabel": "Rubis",
+        "toneOrder": 1,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.38499999999999995,
+          "c": 0.19774999999999998,
+          "h": 18
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "garnet--pale",
+        "familyId": "red",
+        "toneId": "garnet",
+        "toneLabel": "Grenat",
+        "toneShortLabel": "Grenat",
+        "toneOrder": 2,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.515,
+          "c": 0.0899,
+          "h": 29
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "garnet--medium",
+        "familyId": "red",
+        "toneId": "garnet",
+        "toneLabel": "Grenat",
+        "toneShortLabel": "Grenat",
+        "toneOrder": 2,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.43,
+          "c": 0.145,
+          "h": 29
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "garnet--deep",
+        "familyId": "red",
+        "toneId": "garnet",
+        "toneLabel": "Grenat",
+        "toneShortLabel": "Grenat",
+        "toneOrder": 2,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.345,
+          "c": 0.16384999999999997,
+          "h": 29
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "tawny--pale",
+        "familyId": "red",
+        "toneId": "tawny",
+        "toneLabel": "Tuilé",
+        "toneShortLabel": "Tuilé",
+        "toneOrder": 3,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.565,
+          "c": 0.0744,
+          "h": 44
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "tawny--medium",
+        "familyId": "red",
+        "toneId": "tawny",
+        "toneLabel": "Tuilé",
+        "toneShortLabel": "Tuilé",
+        "toneOrder": 3,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.48,
+          "c": 0.12,
+          "h": 44
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "tawny--deep",
+        "familyId": "red",
+        "toneId": "tawny",
+        "toneLabel": "Tuilé",
+        "toneShortLabel": "Tuilé",
+        "toneOrder": 3,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.39499999999999996,
+          "c": 0.13559999999999997,
+          "h": 44
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "brown-red--pale",
+        "familyId": "red",
+        "toneId": "brown-red",
+        "toneLabel": "Brun",
+        "toneShortLabel": "Brun",
+        "toneOrder": 4,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.47500000000000003,
+          "c": 0.0434,
+          "h": 48
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "brown-red--medium",
+        "familyId": "red",
+        "toneId": "brown-red",
+        "toneLabel": "Brun",
+        "toneShortLabel": "Brun",
+        "toneOrder": 4,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.39,
+          "c": 0.07,
+          "h": 48
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "brown-red--deep",
+        "familyId": "red",
+        "toneId": "brown-red",
+        "toneLabel": "Brun",
+        "toneShortLabel": "Brun",
+        "toneOrder": 4,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.305,
+          "c": 0.0791,
+          "h": 48
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "deep-gold--pale",
+        "familyId": "maceration",
+        "toneId": "deep-gold",
+        "toneLabel": "Or profond",
+        "toneShortLabel": "Or",
+        "toneOrder": 0,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.825,
+          "c": 0.0775,
+          "h": 82
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "deep-gold--medium",
+        "familyId": "maceration",
+        "toneId": "deep-gold",
+        "toneLabel": "Or profond",
+        "toneShortLabel": "Or",
+        "toneOrder": 0,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.74,
+          "c": 0.125,
+          "h": 82
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "deep-gold--deep",
+        "familyId": "maceration",
+        "toneId": "deep-gold",
+        "toneLabel": "Or profond",
+        "toneShortLabel": "Or",
+        "toneOrder": 0,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.655,
+          "c": 0.14125,
+          "h": 82
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "apricot--pale",
+        "familyId": "maceration",
+        "toneId": "apricot",
+        "toneLabel": "Abricot",
+        "toneShortLabel": "Abricot",
+        "toneOrder": 1,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.7949999999999999,
+          "c": 0.0744,
+          "h": 66
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "apricot--medium",
+        "familyId": "maceration",
+        "toneId": "apricot",
+        "toneLabel": "Abricot",
+        "toneShortLabel": "Abricot",
+        "toneOrder": 1,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.71,
+          "c": 0.12,
+          "h": 66
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "apricot--deep",
+        "familyId": "maceration",
+        "toneId": "apricot",
+        "toneLabel": "Abricot",
+        "toneShortLabel": "Abricot",
+        "toneOrder": 1,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.625,
+          "c": 0.13559999999999997,
+          "h": 66
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "orange--pale",
+        "familyId": "maceration",
+        "toneId": "orange",
+        "toneLabel": "Orange",
+        "toneShortLabel": "Orange",
+        "toneOrder": 2,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.725,
+          "c": 0.0899,
+          "h": 53
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "orange--medium",
+        "familyId": "maceration",
+        "toneId": "orange",
+        "toneLabel": "Orange",
+        "toneShortLabel": "Orange",
+        "toneOrder": 2,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.64,
+          "c": 0.145,
+          "h": 53
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "orange--deep",
+        "familyId": "maceration",
+        "toneId": "orange",
+        "toneLabel": "Orange",
+        "toneShortLabel": "Orange",
+        "toneOrder": 2,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.555,
+          "c": 0.16384999999999997,
+          "h": 53
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "copper--pale",
+        "familyId": "maceration",
+        "toneId": "copper",
+        "toneLabel": "Cuivré",
+        "toneShortLabel": "Cuivré",
+        "toneOrder": 3,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.645,
+          "c": 0.0806,
+          "h": 43
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "copper--medium",
+        "familyId": "maceration",
+        "toneId": "copper",
+        "toneLabel": "Cuivré",
+        "toneShortLabel": "Cuivré",
+        "toneOrder": 3,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.56,
+          "c": 0.13,
+          "h": 43
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "copper--deep",
+        "familyId": "maceration",
+        "toneId": "copper",
+        "toneLabel": "Cuivré",
+        "toneShortLabel": "Cuivré",
+        "toneOrder": 3,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.47500000000000003,
+          "c": 0.1469,
+          "h": 43
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "brown-amber--pale",
+        "familyId": "maceration",
+        "toneId": "brown-amber",
+        "toneLabel": "Ambre brun",
+        "toneShortLabel": "Ambre",
+        "toneOrder": 4,
+        "intensityId": "pale",
+        "intensityLabel": "Pâle",
+        "intensityOrder": 0,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.545,
+          "c": 0.055799999999999995,
+          "h": 55
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "brown-amber--medium",
+        "familyId": "maceration",
+        "toneId": "brown-amber",
+        "toneLabel": "Ambre brun",
+        "toneShortLabel": "Ambre",
+        "toneOrder": 4,
+        "intensityId": "medium",
+        "intensityLabel": "Moyenne",
+        "intensityOrder": 1,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.46,
+          "c": 0.09,
+          "h": 55
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      },
+      {
+        "id": "brown-amber--deep",
+        "familyId": "maceration",
+        "toneId": "brown-amber",
+        "toneLabel": "Ambre brun",
+        "toneShortLabel": "Ambre",
+        "toneOrder": 4,
+        "intensityId": "deep",
+        "intensityLabel": "Profonde",
+        "intensityOrder": 2,
+        "displayModel": {
+          "space": "oklch",
+          "l": 0.375,
+          "c": 0.10169999999999998,
+          "h": 55
+        },
+        "status": "didactic",
+        "provenance": {
+          "method": "Construction didactique interne",
+          "datasetVersion": "0.1.2",
+          "sourceRefs": [
+            "robe-internal-v0-1"
+          ]
+        }
+      }
+    ]
+  }
+}

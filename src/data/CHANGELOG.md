@@ -1,5 +1,15 @@
 # Journal du jeu chromatique
 
+## Artefact d’entraînement 1.0.0 — 2026-07-28
+
+- publication déterministe du dataset canonique, de son schéma et d’un
+  manifeste SHA-256 ;
+- ajout d’un catalogue dérivé teinte × intensité pour les lecteurs comme
+  L’Œil, sans recalcul local ;
+- compatibilité déclarée avec le lecteur L’Œil `>=1.0.0 <2.0.0` ;
+- aucune coordonnée chromatique, aucune taxonomie et aucune version du jeu
+  `0.1.2` ou du schéma `1.3.0` n’est modifiée.
+
 ## Schéma 1.3.0 — 2026-07-28
 
 - un modèle cœur–milieu–frange ne peut exister que pour un étalon `measured` ;

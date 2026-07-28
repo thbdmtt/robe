@@ -93,6 +93,22 @@ mesure Lab ou spectrale. Les transformations d’intensité sont des données du
 jeu, pas des constantes cachées dans l’interface. Chaque combinaison est
 validée dans son domaine numérique et rendue sans écrêtage silencieux.
 
+## Catalogue de stimuli publié
+
+L’artefact d’entraînement dérive chaque combinaison teinte × intensité avec la
+même opération pure que l’atlas :
+
+```text
+L = displayModel.l + intensity.lightnessDelta
+C = displayModel.c × intensity.chromaScale
+h = displayModel.h
+```
+
+Le catalogue courant contient 60 stimuli, dont 15 rouges. Il s’agit toujours de
+20 teintes et de 3 intensités gouvernées, jamais de 60 termes ou étalons
+indépendants. Chaque entrée conserve les identifiants, les ordres canoniques, le
+statut et la provenance de sa teinte.
+
 ## Modèle de verre
 
 ```ts
